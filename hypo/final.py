@@ -21,10 +21,28 @@ from fagent.workspace import make_workspace  # noqa: E402
 COMPARE = ("Alpha158", "Alpha158 + LLM", "Alpha158 + LLM (marginal)", "Alpha158 + LLM (marginal, strict)")
 
 
+def one_per_card(st: dict) -> dict[str, str]:
+    """Best realization of each accepted card, by mean |residual IC| on the screening years (no test data)."""
+    score = {}
+    for rnd in st["rounds"]:
+        for c in rnd["cards"]:
+            for r in c["realizations"]:
+                if r.get("consistent"):
+                    score[(f"R{rnd['round']}.{c['id']}", r["expression"])] = abs(np.mean(list(r["residual_ic"].values())))
+    best = {}
+    for k, v in st["library"].items():
+        sc = score.get((v["card"], v["expression"]), 0.0)
+        if v["card"] not in best or sc > best[v["card"]][2]:
+            best[v["card"]] = (k, v["expression"], sc)
+    return {k: e for k, e, _ in best.values()}
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="python -m hypo.final")
     ap.add_argument("--run", required=True)
     ap.add_argument("--seeds", nargs="*", type=int, default=[42, 0, 1, 2, 3])
+    ap.add_argument("--one-per-card", action="store_true",
+                    help="keep only the realization with the largest mean residual IC of each accepted card")
     ap.add_argument("--fagent-runs", default=str(Path(config.__file__).resolve().parents[1] / "runs"))
     args = ap.parse_args(argv)
     run = Path(args.run)
@@ -33,7 +51,11 @@ def main(argv=None) -> None:
     ws = make_workspace(st["pool"], hz, cache=config.cache_dir(st["pool"], config.POOL_START[st["pool"]]))
     ws.unlock("test")
     a158 = alpha158_full()
-    libs = {"Alpha158 + Hypothesis cards": a158 | {k: v["expression"] for k, v in st["library"].items()}}
+    lib = {k: v["expression"] for k, v in st["library"].items()}
+    name = "Alpha158 + Hypothesis cards"
+    if args.one_per_card:
+        lib, name = one_per_card(st), name + " (one per card)"
+    libs = {name: a158 | lib}
     out_path = run / "test_results.json"
     out = json.loads(out_path.read_text()) if out_path.exists() else {}
     for name, lib in libs.items():
@@ -54,7 +76,8 @@ def main(argv=None) -> None:
             if k in fm:
                 out[f"{name}|seed{seed}"] = fm[k] | {"source": "FAgent results/metrics.json"}
     out_path.write_text(json.dumps(out, indent=1, default=float))
-    for name in list(libs) + list(COMPARE):
+    for name in [n for n in ("Alpha158 + Hypothesis cards", "Alpha158 + Hypothesis cards (one per card)")
+                 if any(k.startswith(n + "|") for k in out)] + list(COMPARE):
         v = [out[f"{name}|seed{s}"]["test"] for s in args.seeds if f"{name}|seed{s}" in out]
         print(f"{name:40s} {np.mean([x['ARR'] for x in v]):.2%} ± {np.std([x['ARR'] for x in v]):.2%}  "
               f"Rank IC {np.mean([x['RankIC'] for x in v]):.4f}  (n={len(v)})")
