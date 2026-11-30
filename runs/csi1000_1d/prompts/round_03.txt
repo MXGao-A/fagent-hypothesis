@@ -1,0 +1,108 @@
+You are a quantitative researcher. Universe: an emerging-market equity universe of 1000 mid- and small-cap stocks with daily price limits of +-10%, T+1 settlement and a large share of retail trading. Daily bars only: open, high, low, close,
+volume, vwap, dollar_volume, returns and a few flags and market series (see the language reference).
+A gradient-boosted model already uses 158 standard price-volume features (momentum, reversal, volatility, volume
+ratios, price position, correlations of price and volume over 5-60 days). Your factor must add information BEYOND
+them: it is tested on the part of the factor those features cannot reproduce.
+
+Write 6 hypothesis cards. Each card:
+- mechanism: who makes which mistake or bears which risk, and why prices should later correct (2-3 sentences);
+- direction: which stocks should outperform;
+- conditions: 1-2 places where the effect should be STRONGER, each as {"split": one of ['liquidity', 'momentum', 'reversal', 'volatility'],
+  "stronger_in": "low" or "high"}. Choose them from the mechanism (e.g. a retail over-reaction should be stronger
+  in low-liquidity stocks), not from memory of past results;
+- realizations: 2-3 formulas in the expression language below that express the SAME mechanism in DIFFERENT ways
+  (different fields or time scales), each with one sentence "how".
+
+Unexplained-return diagnostics (screening years Y1-Y3; correlation of each descriptor with the part of
+next-period returns that the 158 standard features cannot explain; |0.01| is already notable; each cell group
+shows Y1 Y2 Y3):
+descriptor                                                                  all        low liquidity       high liquidity
+overnight gap size, 20d mean |open/prev close - 1|         -0.008 -0.010 -0.006 +0.001 -0.015 -0.004 -0.006 -0.012 -0.007
+intraday return, 20d mean log(close/open)                  -0.007 -0.004 -0.004 -0.009 +0.003 -0.005 -0.002 -0.004 -0.008
+range, 20d mean log(high/low)                              -0.005 -0.007 -0.007 +0.000 -0.014 -0.004 -0.006 -0.008 -0.000
+volume surge, volume / 60d mean volume                     +0.001 +0.003 +0.001 +0.002 +0.009 -0.001 +0.002 +0.009 +0.002
+return relative to universe, 20d sum                       -0.000 +0.001 -0.001 -0.009 +0.007 -0.008 +0.009 +0.003 +0.002
+close location in day range, 10d mean                      -0.005 -0.001 -0.003 -0.002 +0.005 -0.002 -0.006 -0.001 -0.006
+distance to 120d high                                      +0.004 +0.006 +0.001 -0.002 +0.008 -0.007 +0.011 +0.008 -0.000
+idiosyncratic volatility, 20d std of returns - mkt_ret     -0.009 -0.008 -0.006 -0.009 -0.013 -0.009 -0.014 -0.008 -0.002
+These are clues about where the standard features fall short, not factors to copy.
+Results of earlier cards (residual IC per year Y1/Y2/Y3; conditions as single-factor IC in the low/high tercile):
+- H1 [REJECTED] condition failed: not stronger in the high tercile of volatility :: Retail investors react to overnight news and attention at the call auction, so they often buy (or dump) at the open at prices far from the previous close. T+1 s
+    gap_abs_mean: residual IC +0.0113/+0.0160/+0.0092 consistent; liquidity: low +0.025/+0.043/+0.040 high +0.032/+0.027/+0.029; volatility: low +0.019/+0.023/+0.027 high +0.029/+0.013/+0.021
+    gap_dispersion: residual IC +0.0094/+0.0135/+0.0059 consistent; liquidity: low +0.021/+0.036/+0.035 high +0.024/+0.021/+0.022; volatility: low +0.018/+0.015/+0.029 high +0.022/+0.011/+0.020
+    gap_up_chasing: reviewer says the formula does not express the mechanism
+- H2 [REJECTED] condition failed: not stronger in the high tercile of volatility :: Retail traders prefer lottery-like stocks with large stock-specific swings and extreme up days. Short-sale constraints stop informed traders from leaning agains
+    idio_vol: residual IC +0.0202/+0.0162/+0.0144 consistent; liquidity: low +0.058/+0.053/+0.054 high +0.053/+0.025/+0.033; volatility: low +0.043/+0.028/+0.039 high +0.056/+0.016/+0.025
+    idio_max: residual IC +0.0111/+0.0100/+0.0089 consistent; liquidity: low +0.037/+0.040/+0.047 high +0.052/+0.025/+0.026; volatility: low +0.031/+0.021/+0.024 high +0.038/+0.013/+0.015
+    idio_skew: residual IC +0.0047/+0.0016/+0.0011
+- H3 [REJECTED] condition failed: not stronger in the high tercile of momentum :: Limit-up closes act as attention magnets. Retail traders pile in and queue at the limit, expecting a continuation. Because of the price limit, the trading press
+    limitup_count: residual IC +0.0157/+0.0031/+0.0032 consistent; liquidity: low +0.041/+0.034/+0.025 high +0.054/+0.018/+0.019; momentum: low +0.058/+0.031/+0.030 high +0.056/+0.017/+0.020
+    limit_touch_fail: residual IC +0.0072/+0.0068/+0.0034 consistent; liquidity: low +0.025/+0.024/+0.030 high +0.032/+0.022/+0.023; momentum: low +0.040/+0.024/+0.034 high +0.039/+0.032/+0.021
+    limit_net_decay: reviewer says the formula does not express the mechanism
+- H4 [REJECTED] only 1 of 2 realizations consistent :: Retail buying tends to cluster late in the session and at the close, pushing the closing price above the day's volume-weighted fair value. Institutions do not h
+    close_vs_vwap: residual IC +0.0081/+0.0016/+0.0065 consistent; liquidity: low +0.018/+0.011/+0.003 high +0.030/+0.003/+0.016; volatility: low +0.020/+0.004/-0.004 high +0.030/+0.010/+0.019
+    close_location: residual IC +0.0059/+0.0004/+0.0047
+    intraday_drift: reviewer says the formula does not express the mechanism
+- H5 [REJECTED] fewer than 2 realizations match the mechanism :: A wide intraday range relative to close-to-close movement signals heavy disagreement and speculative churning among retail traders. With short selling constrain
+    range_mean: reviewer says the formula does not express the mechanism
+    range_turnover: reviewer says the formula does not express the mechanism
+- H6 [REJECTED] condition failed: not stronger in the high tercile of momentum :: Investors anchor on recent highs. They sell into strength near the high and are slow to accept good news that would push the price through it. This underreactio
+    near_120d_high: residual IC +0.0083/+0.0131/+0.0022 consistent; momentum: low +0.030/+0.026/+0.019 high -0.009/+0.019/-0.009; volatility: low +0.003/+0.020/-0.003 high -0.013/+0.013/-0.009
+    near_250d_high_vwap: residual IC +0.0114/+0.0228/+0.0113 consistent; momentum: low +0.028/+0.033/+0.018 high +0.004/+0.028/+0.003; volatility: low -0.007/+0.028/-0.004 high +0.003/+0.029/+0.001
+    high_proximity_vol_adj: residual IC +0.0088/+0.0074/+0.0018 consistent; momentum: low -0.003/-0.009/-0.006 high -0.015/+0.016/-0.022; volatility: low -0.006/+0.007/-0.014 high -0.017/+0.013/-0.017
+- H7 [REJECTED] condition failed: not stronger in the low tercile of liquidity :: Retail investors place orders overnight and in the opening call auction after reading news and forums, so their buying shows up as positive overnight returns. I
+    night_minus_day: residual IC -0.0135/-0.0089/-0.0081 consistent; liquidity: low -0.035/-0.018/-0.009 high -0.039/-0.010/-0.024
+    night_day_rank_gap: residual IC -0.0128/-0.0142/-0.0041 consistent; liquidity: low -0.015/-0.018/-0.002 high -0.026/-0.019/-0.012
+    night_minus_day_vwap: reviewer says the formula does not express the mechanism
+- H8 [REJECTED] condition failed: not stronger in the low tercile of liquidity :: Attention-driven retail traders concentrate their buying on up days and chase rising prices, while their selling is spread more thinly. When a large share of a 
+    up_dollar_share: residual IC +0.0053/+0.0012/+0.0066
+    up_minus_down_volume: residual IC +0.0086/+0.0059/+0.0033 consistent; liquidity: low +0.013/-0.002/+0.016 high +0.021/-0.002/+0.013
+    intraday_up_value_share: residual IC +0.0076/+0.0083/+0.0053 consistent; liquidity: low +0.024/+0.019/+0.017 high +0.026/+0.008/+0.017
+- H9 [REJECTED] only 0 of 3 realizations consistent :: Retail investors who want leverage, and who often cannot use margin or short, buy high-beta stocks to bet on market rallies. This bids them above fair value. Be
+    beta_60: residual IC -0.0092/+0.0008/-0.0045
+    beta_index_120: residual IC -0.0016/+0.0025/-0.0047
+    updown_beta_gap: residual IC -0.0015/+0.0063/-0.0053
+- H10 [REJECTED] only 0 of 2 realizations consistent :: Holders of thinly traded stocks bear price-impact risk, because they cannot exit quickly without moving the price, especially under T+1 and price limits. Invest
+    amihud_20: residual IC +0.0010/-0.0004/+0.0046
+    range_impact_60: residual IC +0.0065/+0.0003/+0.0031
+    low_dollar_volume: reviewer says the formula does not express the mechanism
+- H11 [REJECTED] only 0 of 3 realizations consistent :: Stocks whose turnover jumps erratically from day to day are driven by bursts of retail speculation, and holders face uncertain liquidity. Retail speculators ove
+    volume_cv_20: residual IC +0.0094/+0.0027/+0.0002
+    log_dv_std_60: residual IC +0.0087/+0.0171/-0.0014
+    volume_peak_ratio: residual IC +0.0026/+0.0081/-0.0022
+- H12 [REJECTED] only 0 of 2 realizations consistent :: Some stocks are held mostly by sentiment-driven retail traders, so their stock-specific returns rise on days when buying is broad and euphoric across the market
+    breadth_corr_resid: residual IC -0.0098/+0.0018/-0.0051
+    breadth_cov_scaled: residual IC -0.0014/+0.0064/-0.0032
+    breadth_gap_corr: reviewer says the formula does not express the mechanism
+Accepted so far: 0 factors from 0 cards: 
+Expression language:
+FIELDS (daily, per stock; prices and volume are split- and dividend-adjusted)
+  open, high, low, close, volume, returns (close-to-close), vwap (volume-weighted average price),
+  dollar_volume (traded value)
+  limit_up, limit_down   1 if the stock closed at its daily price limit (10%, 20% on growth boards), else 0
+  suspended              1 if the stock did not trade that day, else 0
+  age                    trading days since the stock's first trade
+MARKET FIELDS (one value per day, the same for every stock; combine with stock fields, e.g. ts_corr)
+  mkt_ret                equal-weighted average return of the pool's members
+  mkt_breadth            fraction of the pool's members that rose
+  index_ret              return of the pool's benchmark index
+
+OPERATORS  (x, y = expressions; d = integer window in trading days, at most 252; c = numeric constant)
+  arithmetic      x + y, x - y, x * y, x / y, -x, comparisons x > y, x < y (give 1 or 0)
+  element-wise    abs(x) sign(x) log(x) sqrt(x) signed_power(x, c) max(x, y) min(x, y) clip(x, c_lo, c_hi)
+                  where(cond, x, y)
+  time series     delay(x, d) delta(x, d) pct_change(x, d)
+                  ts_mean(x, d) ts_sum(x, d) ts_std(x, d) ts_min(x, d) ts_max(x, d) ts_median(x, d)
+                  ts_rank(x, d) ts_zscore(x, d) ts_skew(x, d) ts_quantile(x, d, c) ts_argmax(x, d) ts_argmin(x, d)
+                  ts_slope(x, d) ts_rsquare(x, d) ts_resi(x, d)      (rolling regression of x on time)
+                  ts_corr(x, y, d) ts_cov(x, y, d) decay_linear(x, d) ema(x, d)
+  cross-section   rank(x) zscore(x) demean(x) scale(x)      (across index members within each day)
+
+All time-series operators use only the current day and the d-1 days before it; there is no way to
+reference future data. Missing days (suspensions) inside a window are skipped. Windows and constants
+must be literals.
+Limits: at most 40 nodes, depth 8.
+
+Reply with one JSON object: {"cards": [{"id": "H1", "mechanism": "...", "direction": "...",
+"conditions": [{"split": "...", "stronger_in": "..."}], "realizations": [{"name": "...", "expression": "...",
+"how": "..."}]}]}
