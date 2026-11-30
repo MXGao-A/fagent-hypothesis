@@ -40,7 +40,8 @@ of the three passed the screen. Findings that motivate this repo:
 - [x] search loop (`python -m hypo init|prompt|review|respond`), reviewer step, per-card feedback
 - [x] unexplained-return diagnostics as prompt input (`hypo/diagnostics.py`)
 - [x] CSI 1000 1d run (10 rounds) and its test-period comparison with FAgent
-- [ ] one realization per accepted card; CSI 1000 5d; more rounds
+- [x] one realization per accepted card
+- [ ] CSI 1000 5d; more rounds
 
 ## First run: CSI 1000, 1-day label
 
@@ -61,13 +62,15 @@ Test period 2022-01 .. 2025-12, LightGBM, mean ± std over seeds 42, 0, 1, 2, 3 
 |---|---|---|---|
 | Alpha158 | 158 | 13.9% ± 1.2% | 0.059 |
 | **Alpha158 + hypothesis cards** | 173 | **14.7% ± 1.6%** | 0.063 |
+| Alpha158 + hypothesis cards, one realization per card | 164 | 14.8% ± 0.8% | 0.062 |
 | Alpha158 + FAgent LLM (original rule) | 293 | 15.3% ± 0.7% | 0.065 |
 | Alpha158 + FAgent LLM (marginal) | 171 | 15.1% ± 1.2% | 0.062 |
 | Alpha158 + FAgent LLM (marginal, strict) | 161 | 17.0% ± 0.9% | 0.063 |
 
 Reading: the cards add about +0.8 pp over Alpha158 from a sixth of FAgent's candidates, but do not beat FAgent's
 libraries, whose strict version was chosen from 900 candidates by a post-hoc filter. Accepted cards keep all their
-consistent realizations, so the library holds near-duplicates (e.g. three idiosyncratic-volatility formulas). The
+consistent realizations, so the library holds near-duplicates (e.g. three idiosyncratic-volatility formulas); keeping
+the best realization of each card (chosen on 2019-2021 residual IC) gives the same mean with half the seed spread. The
 test period has been used many times; these numbers are exploratory.
 
 ## Setup
