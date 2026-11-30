@@ -1,0 +1,110 @@
+You are a quantitative researcher. Universe: an emerging-market equity universe of 1000 mid- and small-cap stocks with daily price limits of +-10%, T+1 settlement and a large share of retail trading. Daily bars only: open, high, low, close,
+volume, vwap, dollar_volume, returns and a few flags and market series (see the language reference).
+A gradient-boosted model already uses 158 standard price-volume features (momentum, reversal, volatility, volume
+ratios, price position, correlations of price and volume over 5-60 days). Your factor must add information BEYOND
+them: it is tested on the part of the factor those features cannot reproduce.
+
+Write 6 hypothesis cards. Each card:
+- mechanism: who makes which mistake or bears which risk, and why prices should later correct (2-3 sentences);
+- direction: which stocks should outperform;
+- conditions: 1-2 places where the effect should be STRONGER, each as {"split": one of ['liquidity', 'momentum', 'reversal', 'volatility'],
+  "stronger_in": "low" or "high"}. Choose them from the mechanism (e.g. a retail over-reaction should be stronger
+  in low-liquidity stocks), not from memory of past results;
+- realizations: 2-3 formulas in the expression language below that express the SAME mechanism in DIFFERENT ways
+  (different fields or time scales), each with one sentence "how".
+
+Unexplained-return diagnostics (screening years Y1-Y3; correlation of each descriptor with the part of
+next-period returns that the 158 standard features cannot explain; |0.01| is already notable; each cell group
+shows Y1 Y2 Y3):
+descriptor                                                                  all        low liquidity       high liquidity
+overnight gap size, 20d mean |open/prev close - 1|         -0.008 -0.010 -0.006 +0.001 -0.015 -0.004 -0.006 -0.012 -0.007
+intraday return, 20d mean log(close/open)                  -0.007 -0.004 -0.004 -0.009 +0.003 -0.005 -0.002 -0.004 -0.008
+range, 20d mean log(high/low)                              -0.005 -0.007 -0.007 +0.000 -0.014 -0.004 -0.006 -0.008 -0.000
+volume surge, volume / 60d mean volume                     +0.001 +0.003 +0.001 +0.002 +0.009 -0.001 +0.002 +0.009 +0.002
+return relative to universe, 20d sum                       -0.000 +0.001 -0.001 -0.009 +0.007 -0.008 +0.009 +0.003 +0.002
+close location in day range, 10d mean                      -0.005 -0.001 -0.003 -0.002 +0.005 -0.002 -0.006 -0.001 -0.006
+distance to 120d high                                      +0.004 +0.006 +0.001 -0.002 +0.008 -0.007 +0.011 +0.008 -0.000
+idiosyncratic volatility, 20d std of returns - mkt_ret     -0.009 -0.008 -0.006 -0.009 -0.013 -0.009 -0.014 -0.008 -0.002
+These are clues about where the standard features fall short, not factors to copy.
+Results of earlier cards (residual IC per year Y1/Y2/Y3; conditions as single-factor IC in the low/high tercile):
+- H43 [ACCEPTED]  :: Closing at the upper price limit is a salient event that ranks stocks on retail screens and news feeds. Speculative buyers keep crowding into names with a long 
+    neg_limit_up_freq_250: residual IC +0.0094/+0.0048/+0.0028 consistent; liquidity: low +0.025/+0.034/+0.010 high +0.036/+0.031/+0.014
+    neg_limit_up_decay_200: residual IC +0.0125/+0.0051/+0.0021 consistent; liquidity: low +0.031/+0.039/+0.014 high +0.042/+0.026/+0.015
+    neg_limit_up_rel_mkt_180: reviewer says the formula does not express the mechanism
+- H44 [REJECTED] only 0 of 3 realizations consistent :: Thin opening call auctions in illiquid stocks are dominated by retail orders placed overnight, so these stocks often open far from the previous close on order i
+    neg_gap_rank_mean_200: residual IC -0.0040/+0.0057/+0.0021
+    neg_gap_median_250: residual IC -0.0084/+0.0047/+0.0078
+    neg_gap_ema_120: residual IC +0.0010/+0.0113/-0.0007
+- H45 [REJECTED] only 0 of 2 realizations consistent :: Retail investors who cannot use leverage or short sell get market exposure by buying high-beta stocks, which bids those stocks above the price their risk justif
+    neg_beta_mkt_250: residual IC -0.0078/+0.0057/-0.0049
+    neg_beta_index_180: residual IC -0.0067/+0.0017/-0.0069
+    neg_breadth_corr_250: reviewer says the formula does not express the mechanism
+- H46 [REJECTED] only 0 of 3 realizations consistent :: Holding stocks with a large price impact per unit of trading is costly and risky for investors who may need to sell, so these stocks need a higher expected retu
+    amihud_rank_250: residual IC -0.0046/-0.0034/+0.0036
+    neg_log_dv_250: residual IC +0.0002/+0.0010/+0.0044
+    amihud_rank_mean_120: residual IC +0.0031/-0.0025/+0.0024
+- H47 [REJECTED] only 0 of 3 realizations consistent :: When a stock's trading value is concentrated on its up days for a long period, enthusiastic retail buyers are the marginal traders, and they push the price abov
+    neg_updv_share_250: residual IC +0.0032/+0.0001/-0.0008
+    neg_ret_vol_corr_250: residual IC +0.0015/+0.0037/+0.0046
+    neg_updown_vol_ratio_120: residual IC +0.0039/-0.0006/+0.0010
+- H48 [REJECTED] only 0 of 2 realizations consistent :: Retail investors overpay for positively skewed stocks, whose rare large stock-specific gains look like a jackpot. The skew comes from the stock's own news and s
+    neg_idio_skew_250: residual IC -0.0071/-0.0009/-0.0005
+    neg_tail_asym_250: residual IC +0.0028/+0.0025/-0.0032
+    neg_skew_120: reviewer says the formula does not express the mechanism
+- H49 [REJECTED] only 0 of 3 realizations consistent :: Neglected stocks with little analyst coverage and sparse institutional ownership take in market-wide news with a delay, because few traders watch them and many 
+    lag_mkt_corr_250: residual IC -0.0000/-0.0042/-0.0017
+    lag_index_corr_180: residual IC +0.0022/-0.0059/+0.0004
+    delay_share_250: residual IC -0.0001/+0.0004/-0.0069
+- H50 [REJECTED] only 0 of 2 realizations consistent :: A stock that trades up to its upper price limit during the day but fails to close there (a broken limit board) shows that large holders used the speculative buy
+    neg_broken_limit_freq_250: residual IC +0.0062/+0.0011/-0.0045
+    neg_broken_limit_decay_200: residual IC +0.0054/+0.0087/-0.0015
+    neg_broken_share_250: reviewer says the formula does not express the mechanism
+- H51 [REJECTED] only 0 of 2 realizations consistent :: Heavy intraday retail churning makes stocks swing widely within the day while ending the day near where they started, so the daily range is large compared with 
+    neg_range_to_vol_120: residual IC -0.0017/-0.0031/+0.0049
+    neg_range_rank_gap_180: residual IC -0.0043/-0.0034/+0.0029
+    neg_excess_range_250: reviewer says the formula does not express the mechanism
+- H52 [REJECTED] only 1 of 3 realizations consistent :: Stocks that repeatedly close at the lower price limit are distressed names, often with regulatory warnings, delisting risk or pledged-share margin calls. The li
+    neg_limit_down_freq_250: residual IC +0.0019/+0.0079/-0.0039
+    neg_limit_down_decay_200: residual IC -0.0031/+0.0075/-0.0059
+    neg_limit_down_touch_250: residual IC +0.0034/+0.0106/+0.0014 consistent; liquidity: low +0.022/+0.041/+0.015 high +0.032/+0.033/+0.016
+- H53 [REJECTED] only 0 of 3 realizations consistent :: Stocks whose trading activity comes in erratic bursts are driven by episodic retail attention such as hot topics, rumours and screen rankings. Each burst brings
+    neg_logdv_std_250: residual IC +0.0115/+0.0013/-0.0046
+    neg_dv_cv_120: residual IC +0.0044/+0.0107/-0.0049
+    neg_vol_jump_mean_180: residual IC +0.0025/+0.0058/-0.0028
+- H54 [REJECTED] only 0 of 3 realizations consistent :: On days when the market falls, retail investors panic and sell broadly, while informed and institutional holders support the stocks whose value they trust. Stoc
+    down_day_excess_250: residual IC -0.0072/+0.0066/-0.0037
+    low_breadth_excess_180: residual IC -0.0041/+0.0071/-0.0040
+    index_down_excess_decay_120: residual IC -0.0050/-0.0007/-0.0086
+Most rejections come from a residual IC that is too small or changes sign: think about what the standard 5-60 day price-volume features cannot represent (other time scales, event flags such as limit hits, suspensions or listing age, market-relative behaviour, interactions), and use the measured low/high tercile numbers to refine where a mechanism is stronger.
+Accepted so far: 15 factors from 6 cards: H13_IDIO_VOL_60_INDEX (R3.H13), H13_IDIO_ABS_DEV_20 (R3.H13), H13_IDIO_VWAP_VOL_40 (R3.H13), H16_CLOSE_TO_250D_HIGH (R3.H16), H16_SMOOTH_TO_180D_VWAP_HIGH (R3.H16), H37_OVERNIGHT_POS_FREQ_250 (R7.H37), H37_OVERNIGHT_DEMEAN_MEAN_180 (R7.H37), H37_OVERNIGHT_DECAY_120 (R7.H37), H41_NEG_INTRADAY_DEMEAN_180 (R7.H41), H41_NEG_INTRADAY_POS_FREQ_250 (R7.H41), H41_NEG_INTRADAY_RANK_DECAY_120 (R7.H41), H42_NEG_CLOSE_ABOVE_VWAP_FREQ_250 (R7.H42), H42_NEG_CLOSE_VWAP_SCALED_60 (R7.H42), H43_NEG_LIMIT_UP_FREQ_250 (R8.H43), H43_NEG_LIMIT_UP_DECAY_200 (R8.H43)
+Expression language:
+FIELDS (daily, per stock; prices and volume are split- and dividend-adjusted)
+  open, high, low, close, volume, returns (close-to-close), vwap (volume-weighted average price),
+  dollar_volume (traded value)
+  limit_up, limit_down   1 if the stock closed at its daily price limit (10%, 20% on growth boards), else 0
+  suspended              1 if the stock did not trade that day, else 0
+  age                    trading days since the stock's first trade
+MARKET FIELDS (one value per day, the same for every stock; combine with stock fields, e.g. ts_corr)
+  mkt_ret                equal-weighted average return of the pool's members
+  mkt_breadth            fraction of the pool's members that rose
+  index_ret              return of the pool's benchmark index
+
+OPERATORS  (x, y = expressions; d = integer window in trading days, at most 252; c = numeric constant)
+  arithmetic      x + y, x - y, x * y, x / y, -x, comparisons x > y, x < y (give 1 or 0)
+  element-wise    abs(x) sign(x) log(x) sqrt(x) signed_power(x, c) max(x, y) min(x, y) clip(x, c_lo, c_hi)
+                  where(cond, x, y)
+  time series     delay(x, d) delta(x, d) pct_change(x, d)
+                  ts_mean(x, d) ts_sum(x, d) ts_std(x, d) ts_min(x, d) ts_max(x, d) ts_median(x, d)
+                  ts_rank(x, d) ts_zscore(x, d) ts_skew(x, d) ts_quantile(x, d, c) ts_argmax(x, d) ts_argmin(x, d)
+                  ts_slope(x, d) ts_rsquare(x, d) ts_resi(x, d)      (rolling regression of x on time)
+                  ts_corr(x, y, d) ts_cov(x, y, d) decay_linear(x, d) ema(x, d)
+  cross-section   rank(x) zscore(x) demean(x) scale(x)      (across index members within each day)
+
+All time-series operators use only the current day and the d-1 days before it; there is no way to
+reference future data. Missing days (suspensions) inside a window are skipped. Windows and constants
+must be literals.
+Limits: at most 40 nodes, depth 8.
+
+Reply with one JSON object: {"cards": [{"id": "H1", "mechanism": "...", "direction": "...",
+"conditions": [{"split": "...", "stronger_in": "..."}], "realizations": [{"name": "...", "expression": "...",
+"how": "..."}]}]}

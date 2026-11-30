@@ -1,0 +1,146 @@
+For each numbered formula below, follow the instructions; reply with one line per formula in the form
+"<number>: MATCH" or "<number>: MISMATCH" after your two-sentence description.
+
+[1] Here is a formula in a time-series expression language over daily stock data:
+
+    rank(log(age + 1))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Newly listed stocks attract intense retail speculation because they have a short price history, a scarce float and heavy coverage on retail screens, so their prices sit above value for months after listing. As lock-ups expire, the float grows and attention moves to newer listings, the premium decays and young stocks underperform seasoned ones. Price-volume features over 5-60 days cannot see listing age. Stocks that should outperform: Older, seasoned stocks outperform recently listed ones." 
+
+[2] Here is a formula in a time-series expression language over daily stock data:
+
+    -where(age < 750, 1, 0) - where(age < 250, 1, 0)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Newly listed stocks attract intense retail speculation because they have a short price history, a scarce float and heavy coverage on retail screens, so their prices sit above value for months after listing. As lock-ups expire, the float grows and attention moves to newer listings, the premium decays and young stocks underperform seasoned ones. Price-volume features over 5-60 days cannot see listing age. Stocks that should outperform: Older, seasoned stocks outperform recently listed ones." 
+
+[3] Here is a formula in a time-series expression language over daily stock data:
+
+    zscore(sqrt(min(age, 1500)))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Newly listed stocks attract intense retail speculation because they have a short price history, a scarce float and heavy coverage on retail screens, so their prices sit above value for months after listing. As lock-ups expire, the float grows and attention moves to newer listings, the premium decays and young stocks underperform seasoned ones. Price-volume features over 5-60 days cannot see listing age. Stocks that should outperform: Older, seasoned stocks outperform recently listed ones." 
+
+[4] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(low / delay(close, 1) < 0.93, 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Stocks whose intraday low repeatedly drops near the lower price limit are hit by forced selling from pledged-share margin calls, insider reductions or bad news. Retail investors anchor on the recent price and buy the intraday dips, so the bad news gets into the price slowly and these stocks keep drifting down. The earlier test found that touching the lower limit intraday predicts lower returns more reliably than closing at it. Stocks that should outperform: Stocks with few deep intraday crashes over the past year outperform those with many." 
+
+[5] Here is a formula in a time-series expression language over daily stock data:
+
+    ts_quantile(log(low / delay(close, 1)), 250, 0.05)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Stocks whose intraday low repeatedly drops near the lower price limit are hit by forced selling from pledged-share margin calls, insider reductions or bad news. Retail investors anchor on the recent price and buy the intraday dips, so the bad news gets into the price slowly and these stocks keep drifting down. The earlier test found that touching the lower limit intraday predicts lower returns more reliably than closing at it. Stocks that should outperform: Stocks with few deep intraday crashes over the past year outperform those with many." 
+
+[6] Here is a formula in a time-series expression language over daily stock data:
+
+    -decay_linear(low / delay(close, 1) < 0.92, 200)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Stocks whose intraday low repeatedly drops near the lower price limit are hit by forced selling from pledged-share margin calls, insider reductions or bad news. Retail investors anchor on the recent price and buy the intraday dips, so the bad news gets into the price slowly and these stocks keep drifting down. The earlier test found that touching the lower limit intraday predicts lower returns more reliably than closing at it. Stocks that should outperform: Stocks with few deep intraday crashes over the past year outperform those with many." 
+
+[7] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(log(open / vwap), 180)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail orders placed overnight dominate the opening auction, so the open is often set above the price at which the rest of the day's volume trades. A stock whose open is persistently above its VWAP has crowded retail demand that buys at inflated prices. That demand fades and the price corrects. This compares the open with VWAP, which neither the overnight gap nor the close-versus-VWAP measures capture. Stocks that should outperform: Stocks whose open is usually below their VWAP outperform." 
+
+[8] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(open > vwap, 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail orders placed overnight dominate the opening auction, so the open is often set above the price at which the rest of the day's volume trades. A stock whose open is persistently above its VWAP has crowded retail demand that buys at inflated prices. That demand fades and the price corrects. This compares the open with VWAP, which neither the overnight gap nor the close-versus-VWAP measures capture. Stocks that should outperform: Stocks whose open is usually below their VWAP outperform." 
+
+[9] Here is a formula in a time-series expression language over daily stock data:
+
+    -decay_linear(rank(log(open / vwap)), 120)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail orders placed overnight dominate the opening auction, so the open is often set above the price at which the rest of the day's volume trades. A stock whose open is persistently above its VWAP has crowded retail demand that buys at inflated prices. That demand fades and the price corrects. This compares the open with VWAP, which neither the overnight gap nor the close-versus-VWAP measures capture. Stocks that should outperform: Stocks whose open is usually below their VWAP outperform." 
+
+[10] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_slope(log(dollar_volume + 1), 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"When a previously neglected stock gains trading value steadily over many months, new retail buyers are pulled in by stories and rankings, and their demand bids the price above value. Once the inflow peaks, there are no new buyers left to support the price, and it corrects. This is a slow, year-long shift in participation, not a short volume surge, and short volume ratios miss it. Stocks that should outperform: Stocks whose trading value has risen least, or fallen, over the past year outperform." 
+
+[11] Here is a formula in a time-series expression language over daily stock data:
+
+    -(ts_mean(log(dollar_volume + 1), 60) - ts_mean(log(dollar_volume + 1), 250))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"When a previously neglected stock gains trading value steadily over many months, new retail buyers are pulled in by stories and rankings, and their demand bids the price above value. Once the inflow peaks, there are no new buyers left to support the price, and it corrects. This is a slow, year-long shift in participation, not a short volume surge, and short volume ratios miss it. Stocks that should outperform: Stocks whose trading value has risen least, or fallen, over the past year outperform." 
+
+[12] Here is a formula in a time-series expression language over daily stock data:
+
+    -(ts_mean(rank(dollar_volume), 40) - ts_mean(rank(dollar_volume), 200))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"When a previously neglected stock gains trading value steadily over many months, new retail buyers are pulled in by stories and rankings, and their demand bids the price above value. Once the inflow peaks, there are no new buyers left to support the price, and it corrects. This is a slow, year-long shift in participation, not a short volume surge, and short volume ratios miss it. Stocks that should outperform: Stocks whose trading value has risen least, or fallen, over the past year outperform." 
+
+[13] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean((open > delay(close, 1)) * (close < open), 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"A gap up followed by a close below the open shows that retail overnight buyers were met by informed or large holders who sold into the opening demand. When this happens often, it means persistent distribution into retail enthusiasm, and the stock later underperforms as the supply keeps coming. It is the combination of the two events that marks distribution, not the overnight or the intraday return alone. Stocks that should outperform: Stocks with few gap-up-then-fade days outperform." 
+
+[14] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(max(log(open / delay(close, 1)), 0) * max(log(open / close), 0), 180)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"A gap up followed by a close below the open shows that retail overnight buyers were met by informed or large holders who sold into the opening demand. When this happens often, it means persistent distribution into retail enthusiasm, and the stock later underperforms as the supply keeps coming. It is the combination of the two events that marks distribution, not the overnight or the intraday return alone. Stocks that should outperform: Stocks with few gap-up-then-fade days outperform." 
+
+[15] Here is a formula in a time-series expression language over daily stock data:
+
+    -decay_linear((open > delay(close, 1)) * (close < open) - (open < delay(close, 1)) * (close > open), 150)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"A gap up followed by a close below the open shows that retail overnight buyers were met by informed or large holders who sold into the opening demand. When this happens often, it means persistent distribution into retail enthusiasm, and the stock later underperforms as the supply keeps coming. It is the combination of the two events that marks distribution, not the overnight or the intraday return alone. Stocks that should outperform: Stocks with few gap-up-then-fade days outperform." 
+
+[16] Here is a formula in a time-series expression language over daily stock data:
+
+    log(close / (ts_sum(vwap * volume, 250) / ts_sum(volume, 250)))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors treat a stock's own past-year extreme moves as reference points and are reluctant to sell below their purchase prices near a long-horizon low. This disposition-driven supply overhang holds back stocks trading far above their one-year low, but it is absent in stocks that have recovered from a deep drawdown. The 250-day path, meaning how deep the past-year drawdown was and how far the stock has recovered, lies outside the 5-60 day windows of the standard features. Stocks that should outperform: Stocks that are far below their one-year average-cost level outperform less than stocks that have recovered and trade above it." 
+
+[17] Here is a formula in a time-series expression language over daily stock data:
+
+    log(close / ts_min(low, 250)) - log(ts_max(high, 250) / close)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors treat a stock's own past-year extreme moves as reference points and are reluctant to sell below their purchase prices near a long-horizon low. This disposition-driven supply overhang holds back stocks trading far above their one-year low, but it is absent in stocks that have recovered from a deep drawdown. The 250-day path, meaning how deep the past-year drawdown was and how far the stock has recovered, lies outside the 5-60 day windows of the standard features. Stocks that should outperform: Stocks that are far below their one-year average-cost level outperform less than stocks that have recovered and trade above it." 
+
+[18] Here is a formula in a time-series expression language over daily stock data:
+
+    ema(rank(log(vwap / (ts_sum(vwap * volume, 200) / ts_sum(volume, 200)))), 120)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors treat a stock's own past-year extreme moves as reference points and are reluctant to sell below their purchase prices near a long-horizon low. This disposition-driven supply overhang holds back stocks trading far above their one-year low, but it is absent in stocks that have recovered from a deep drawdown. The 250-day path, meaning how deep the past-year drawdown was and how far the stock has recovered, lies outside the 5-60 day windows of the standard features. Stocks that should outperform: Stocks that are far below their one-year average-cost level outperform less than stocks that have recovered and trade above it." 

@@ -1,0 +1,359 @@
+{
+ "round": 10,
+ "cards": [
+  {
+   "id": "H55",
+   "realizations": [
+    {
+     "name": "log_age_rank",
+     "expression": "rank(log(age + 1))",
+     "residual_ic": {
+      "2019": 0.0008,
+      "2020": -0.0056,
+      "2021": 0.008
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "young_flag_neg",
+     "expression": "-where(age < 750, 1, 0) - where(age < 250, 1, 0)",
+     "residual_ic": {
+      "2019": -0.0008,
+      "2020": -0.0072,
+      "2021": 0.0031
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "capped_age_scaled",
+     "expression": "zscore(sqrt(min(age, 1500)))",
+     "residual_ic": {
+      "2019": 0.0008,
+      "2020": -0.0057,
+      "2021": 0.0067
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 3 realizations consistent",
+   "mechanism": "Newly listed stocks attract intense retail speculation because they have a short price history, a scarce float and heavy coverage on retail screens, so their prices sit above value for months after listing. As lock-ups expire, the float grows and attention moves to newer listings, the premium decays and young stocks underperform seasoned ones. Price-volume features over 5-60 days cannot see listing age.",
+   "direction": "Older, seasoned stocks outperform recently listed ones.",
+   "conditions": [
+    {
+     "split": "volatility",
+     "stronger_in": "high"
+    },
+    {
+     "split": "liquidity",
+     "stronger_in": "high"
+    }
+   ]
+  },
+  {
+   "id": "H56",
+   "realizations": [
+    {
+     "name": "neg_deep_low_freq_250",
+     "expression": "-ts_mean(low / delay(close, 1) < 0.93, 250)",
+     "residual_ic": {
+      "2019": 0.0023,
+      "2020": 0.0099,
+      "2021": 0.0007
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "low_tail_quantile_250",
+     "expression": "ts_quantile(log(low / delay(close, 1)), 250, 0.05)",
+     "residual_ic": {
+      "2019": 0.0021,
+      "2020": 0.0111,
+      "2021": 0.0029
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "volatility": {
+       "low": {
+        "2019": 0.019,
+        "2020": 0.0386,
+        "2021": 0.0253
+       },
+       "high": {
+        "2019": 0.0263,
+        "2020": 0.019,
+        "2021": 0.0073
+       }
+      },
+      "liquidity": {
+       "low": {
+        "2019": 0.0272,
+        "2020": 0.0467,
+        "2021": 0.0291
+       },
+       "high": {
+        "2019": 0.0289,
+        "2020": 0.0266,
+        "2021": 0.009
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_deep_low_decay_200",
+     "expression": "-decay_linear(low / delay(close, 1) < 0.92, 200)",
+     "residual_ic": {
+      "2019": 0.0028,
+      "2020": 0.0092,
+      "2021": -0.0048
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 1 of 3 realizations consistent",
+   "mechanism": "Stocks whose intraday low repeatedly drops near the lower price limit are hit by forced selling from pledged-share margin calls, insider reductions or bad news. Retail investors anchor on the recent price and buy the intraday dips, so the bad news gets into the price slowly and these stocks keep drifting down. The earlier test found that touching the lower limit intraday predicts lower returns more reliably than closing at it.",
+   "direction": "Stocks with few deep intraday crashes over the past year outperform those with many.",
+   "conditions": [
+    {
+     "split": "volatility",
+     "stronger_in": "high"
+    },
+    {
+     "split": "liquidity",
+     "stronger_in": "high"
+    }
+   ]
+  },
+  {
+   "id": "H57",
+   "realizations": [
+    {
+     "name": "neg_open_vwap_mean_180",
+     "expression": "-ts_mean(log(open / vwap), 180)",
+     "residual_ic": {
+      "2019": -0.001,
+      "2020": 0.0006,
+      "2021": 0.0026
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_open_above_vwap_freq_250",
+     "expression": "-ts_mean(open > vwap, 250)",
+     "residual_ic": {
+      "2019": 0.0056,
+      "2020": 0.0011,
+      "2021": 0.0021
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_open_vwap_rank_decay_120",
+     "expression": "-decay_linear(rank(log(open / vwap)), 120)",
+     "residual_ic": {
+      "2019": 0.0042,
+      "2020": 0.0019,
+      "2021": -0.0015
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 3 realizations consistent",
+   "mechanism": "Retail orders placed overnight dominate the opening auction, so the open is often set above the price at which the rest of the day's volume trades. A stock whose open is persistently above its VWAP has crowded retail demand that buys at inflated prices. That demand fades and the price corrects. This compares the open with VWAP, which neither the overnight gap nor the close-versus-VWAP measures capture.",
+   "direction": "Stocks whose open is usually below their VWAP outperform.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    }
+   ]
+  },
+  {
+   "id": "H58",
+   "realizations": [
+    {
+     "name": "neg_logdv_slope_250",
+     "expression": "-ts_slope(log(dollar_volume + 1), 250)",
+     "residual_ic": {
+      "2019": 0.008,
+      "2020": -0.0072,
+      "2021": -0.0086
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_dv_60_vs_250",
+     "expression": "-(ts_mean(log(dollar_volume + 1), 60) - ts_mean(log(dollar_volume + 1), 250))",
+     "residual_ic": {
+      "2019": 0.0035,
+      "2020": -0.0042,
+      "2021": -0.0038
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_dv_rank_shift_200",
+     "expression": "-(ts_mean(rank(dollar_volume), 40) - ts_mean(rank(dollar_volume), 200))",
+     "residual_ic": {
+      "2019": 0.0017,
+      "2020": -0.0007,
+      "2021": 0.0048
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 3 realizations consistent",
+   "mechanism": "When a previously neglected stock gains trading value steadily over many months, new retail buyers are pulled in by stories and rankings, and their demand bids the price above value. Once the inflow peaks, there are no new buyers left to support the price, and it corrects. This is a slow, year-long shift in participation, not a short volume surge, and short volume ratios miss it.",
+   "direction": "Stocks whose trading value has risen least, or fallen, over the past year outperform.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    },
+    {
+     "split": "momentum",
+     "stronger_in": "high"
+    }
+   ]
+  },
+  {
+   "id": "H59",
+   "realizations": [
+    {
+     "name": "neg_gap_fade_freq_250",
+     "expression": "-ts_mean((open > delay(close, 1)) * (close < open), 250)",
+     "residual_ic": {
+      "2019": -0.0007,
+      "2020": -0.0027,
+      "2021": 0.0006
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_gap_fade_size_180",
+     "expression": "-ts_mean(max(log(open / delay(close, 1)), 0) * max(log(open / close), 0), 180)",
+     "residual_ic": {
+      "2019": 0.0023,
+      "2020": 0.0086,
+      "2021": 0.0014
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_gap_fade_excess_decay_150",
+     "expression": "-decay_linear((open > delay(close, 1)) * (close < open) - (open < delay(close, 1)) * (close > open), 150)",
+     "review": "MISMATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 2 realizations consistent",
+   "mechanism": "A gap up followed by a close below the open shows that retail overnight buyers were met by informed or large holders who sold into the opening demand. When this happens often, it means persistent distribution into retail enthusiasm, and the stock later underperforms as the supply keeps coming. It is the combination of the two events that marks distribution, not the overnight or the intraday return alone.",
+   "direction": "Stocks with few gap-up-then-fade days outperform.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    },
+    {
+     "split": "volatility",
+     "stronger_in": "high"
+    }
+   ]
+  },
+  {
+   "id": "H60",
+   "realizations": [
+    {
+     "name": "vwap_vs_cost_250",
+     "expression": "log(close / (ts_sum(vwap * volume, 250) / ts_sum(volume, 250)))",
+     "residual_ic": {
+      "2019": -0.0054,
+      "2020": 0.0052,
+      "2021": 0.001
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "cost_gain_rank_ema_120",
+     "expression": "ema(rank(log(vwap / (ts_sum(vwap * volume, 200) / ts_sum(volume, 200)))), 120)",
+     "residual_ic": {
+      "2019": -0.0038,
+      "2020": 0.0059,
+      "2021": 0.0035
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "recovery_from_low_250",
+     "expression": "log(close / ts_min(low, 250)) - log(ts_max(high, 250) / close)",
+     "review": "MISMATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 2 realizations consistent",
+   "mechanism": "Retail investors treat a stock's own past-year extreme moves as reference points and are reluctant to sell below their purchase prices near a long-horizon low. This disposition-driven supply overhang holds back stocks trading far above their one-year low, but it is absent in stocks that have recovered from a deep drawdown. The 250-day path, meaning how deep the past-year drawdown was and how far the stock has recovered, lies outside the 5-60 day windows of the standard features.",
+   "direction": "Stocks that are far below their one-year average-cost level outperform less than stocks that have recovered and trade above it.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    },
+    {
+     "split": "reversal",
+     "stronger_in": "low"
+    }
+   ]
+  }
+ ],
+ "accepted_cards": 0
+}
