@@ -1,0 +1,339 @@
+{
+ "round": 5,
+ "cards": [
+  {
+   "id": "H25",
+   "realizations": [
+    {
+     "name": "neg_idio_skew_60",
+     "expression": "-ts_skew(returns - mkt_ret, 60)",
+     "residual_ic": {
+      "2019": 0.0038,
+      "2020": -0.0002,
+      "2021": -0.0005
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_idio_skew_index_120",
+     "expression": "-ts_skew(returns - index_ret, 120)",
+     "residual_ic": {
+      "2019": 0.0012,
+      "2020": 0.0042,
+      "2021": 0.004
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_extreme_asymmetry_20",
+     "expression": "-(ts_max(returns - mkt_ret, 20) + ts_min(returns - mkt_ret, 20)) / (ts_std(returns - mkt_ret, 20) + 0.001)",
+     "residual_ic": {
+      "2019": -0.0015,
+      "2020": 0.0003,
+      "2021": 0.001
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 3 realizations consistent",
+   "mechanism": "Retail investors who like lottery tickets pay for positively skewed stock-specific payoffs (rare big up moves) more than for volatility itself. Short-sale constraints stop arbitrageurs from correcting this, so right-skewed stocks are overpriced and earn low returns later as the hoped-for jackpots fail to come.",
+   "direction": "Stocks with negative or low idiosyncratic skewness outperform stocks with strongly right-skewed idiosyncratic returns.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    },
+    {
+     "split": "momentum",
+     "stronger_in": "low"
+    }
+   ]
+  },
+  {
+   "id": "H26",
+   "realizations": [
+    {
+     "name": "neg_index_beta_120",
+     "expression": "-ts_cov(returns, index_ret, 120) / (ts_std(index_ret, 120) * ts_std(index_ret, 120) + 0.000001)",
+     "residual_ic": {
+      "2019": -0.0026,
+      "2020": 0.0024,
+      "2021": -0.0065
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_mkt_beta_corrvol_60",
+     "expression": "-ts_corr(returns, mkt_ret, 60) * ts_std(returns, 60) / (ts_std(mkt_ret, 60) + 0.0001)",
+     "residual_ic": {
+      "2019": -0.0075,
+      "2020": 0.0024,
+      "2021": -0.0061
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_weekly_beta_250",
+     "expression": "-ts_cov(ts_sum(returns, 5), ts_sum(index_ret, 5), 250) / (ts_std(ts_sum(index_ret, 5), 250) * ts_std(ts_sum(index_ret, 5), 250) + 0.00001)",
+     "residual_ic": {
+      "2019": -0.0055,
+      "2020": 0.0094,
+      "2021": 0.0026
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 3 realizations consistent",
+   "mechanism": "Retail investors who cannot or will not use leverage seek market exposure by buying high-beta stocks, bidding them above the price implied by their systematic risk. The security market line is therefore too flat, and low-beta stocks earn higher risk-adjusted returns.",
+   "direction": "Low-beta stocks outperform high-beta stocks.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    }
+   ]
+  },
+  {
+   "id": "H27",
+   "realizations": [
+    {
+     "name": "amihud_log_60",
+     "expression": "log(ts_mean(abs(returns) / (dollar_volume + 1), 60) + 0.0000000001)",
+     "residual_ic": {
+      "2019": 0.0003,
+      "2020": -0.0054,
+      "2021": 0.003
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "amihud_median_120",
+     "expression": "rank(ts_median(abs(returns) / (dollar_volume + 1), 120))",
+     "residual_ic": {
+      "2019": 0.0053,
+      "2020": -0.0024,
+      "2021": 0.0029
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "range_impact_20",
+     "expression": "log(ts_mean(log(high / low) / (dollar_volume + 1), 20) + 0.0000000001)",
+     "residual_ic": {
+      "2019": 0.0028,
+      "2020": -0.0019,
+      "2021": 0.0026
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 3 realizations consistent",
+   "mechanism": "Holders of stocks where a given amount of trading moves the price a lot bear high price-impact costs and the risk of being unable to exit, especially when prices limit-lock. Investors demand a premium for this, so stocks with high price impact per unit of traded value earn higher future returns.",
+   "direction": "Stocks with high price impact (Amihud illiquidity) outperform.",
+   "conditions": [
+    {
+     "split": "volatility",
+     "stronger_in": "high"
+    }
+   ]
+  },
+  {
+   "id": "H28",
+   "realizations": [
+    {
+     "name": "neg_dv_cv_60",
+     "expression": "-ts_std(dollar_volume, 60) / (ts_mean(dollar_volume, 60) + 1)",
+     "residual_ic": {
+      "2019": 0.0067,
+      "2020": 0.0073,
+      "2021": -0.0017
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_logdv_std_20",
+     "expression": "-ts_std(log(dollar_volume + 1), 20)",
+     "residual_ic": {
+      "2019": 0.0078,
+      "2020": -0.0004,
+      "2021": 0.002
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_volume_skew_120",
+     "expression": "-ts_skew(volume, 120)",
+     "review": "MISMATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 2 realizations consistent",
+   "mechanism": "Bursty, episodic trading activity marks stocks that live on retail attention waves: attention spikes bring in naive buyers who bid prices up, and the overpricing unwinds as attention fades. Stocks with stable, steady trading are held by more patient investors and are not overpriced.",
+   "direction": "Stocks with stable trading activity (low variability of traded value) outperform stocks with spiky, volatile trading activity.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    }
+   ]
+  },
+  {
+   "id": "H29",
+   "realizations": [
+    {
+     "name": "neg_breadth_beta_60",
+     "expression": "-ts_corr(returns - mkt_ret, mkt_breadth, 60)",
+     "residual_ic": {
+      "2019": -0.0083,
+      "2020": 0.0036,
+      "2021": -0.0067
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_ew_spread_beta_120",
+     "expression": "-ts_corr(returns - index_ret, mkt_ret - index_ret, 120)",
+     "residual_ic": {
+      "2019": 0.0032,
+      "2020": 0.0153,
+      "2021": 0.0056
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": -0.0048,
+        "2020": -0.0003,
+        "2021": -0.0227
+       },
+       "high": {
+        "2019": 0.0133,
+        "2020": 0.0505,
+        "2021": 0.0209
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_breadth_cov_90",
+     "expression": "-ts_cov(returns - mkt_ret, mkt_breadth - ts_mean(mkt_breadth, 20), 90) / (ts_std(mkt_breadth, 90) + 0.01)",
+     "residual_ic": {
+      "2019": -0.0064,
+      "2020": 0.0042,
+      "2021": -0.0046
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 1 of 3 realizations consistent",
+   "mechanism": "Stocks whose stock-specific returns rise and fall with retail sentiment, proxied by market breadth and by the small-cap equal-weight versus benchmark spread, are the favourites of sentiment-driven traders. They are overpriced on average because optimistic retail demand sets prices under short-sale constraints, and the overpricing corrects.",
+   "direction": "Stocks with low sensitivity of their idiosyncratic returns to retail sentiment outperform high-sensitivity stocks.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    }
+   ]
+  },
+  {
+   "id": "H30",
+   "realizations": [
+    {
+     "name": "neg_coskew_120",
+     "expression": "-ts_corr(returns, mkt_ret * mkt_ret, 120)",
+     "residual_ic": {
+      "2019": 0.0041,
+      "2020": -0.0066,
+      "2021": -0.0
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_coskew_index_250",
+     "expression": "-ts_cov(returns - index_ret, index_ret * index_ret, 250) / (ts_std(returns, 250) + 0.001)",
+     "residual_ic": {
+      "2019": -0.0001,
+      "2020": -0.0054,
+      "2021": -0.0022
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "up_minus_down_beta_90",
+     "expression": "-(ts_corr(returns, max(mkt_ret, 0), 90) - ts_corr(returns, min(mkt_ret, 0), 90))",
+     "residual_ic": {
+      "2019": -0.0027,
+      "2020": -0.0043,
+      "2021": 0.0021
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 3 realizations consistent",
+   "mechanism": "Investors with a taste for skewness overpay for stocks that deliver their best returns when the market makes extreme moves (positive coskewness), as these look like leveraged bets on market rallies. Stocks with negative coskewness carry systematic crash risk that investors dislike, so they must offer higher expected returns.",
+   "direction": "Stocks with low (negative) coskewness with the market outperform.",
+   "conditions": [
+    {
+     "split": "volatility",
+     "stronger_in": "high"
+    }
+   ]
+  }
+ ],
+ "accepted_cards": 0
+}
