@@ -1,0 +1,501 @@
+{
+ "round": 6,
+ "cards": [
+  {
+   "id": "H31",
+   "realizations": [
+    {
+     "name": "neg_limit_up_count_120",
+     "expression": "-ts_sum(limit_up, 120)",
+     "residual_ic": {
+      "2019": 0.0117,
+      "2020": 0.0044,
+      "2021": 0.0011
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": 0.0292,
+        "2020": 0.034,
+        "2021": 0.0118
+       },
+       "high": {
+        "2019": 0.041,
+        "2020": 0.0211,
+        "2021": 0.0119
+       }
+      },
+      "volatility": {
+       "low": {
+        "2019": 0.0276,
+        "2020": 0.0157,
+        "2021": 0.0105
+       },
+       "high": {
+        "2019": 0.0382,
+        "2020": 0.0129,
+        "2021": 0.0121
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_limit_touch_count_60",
+     "expression": "-ts_sum(where(high / delay(close, 1) > 1.095, 1, 0), 60)",
+     "residual_ic": {
+      "2019": 0.0071,
+      "2020": 0.0064,
+      "2021": -0.0044
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_limit_up_freq_250",
+     "expression": "-ts_mean(limit_up, 250)",
+     "residual_ic": {
+      "2019": 0.0086,
+      "2020": 0.0067,
+      "2021": 0.0027
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": 0.0245,
+        "2020": 0.0344,
+        "2021": 0.01
+       },
+       "high": {
+        "2019": 0.0365,
+        "2020": 0.0306,
+        "2021": 0.0141
+       }
+      },
+      "volatility": {
+       "low": {
+        "2019": 0.0203,
+        "2020": 0.0247,
+        "2021": 0.0122
+       },
+       "high": {
+        "2019": 0.0366,
+        "2020": 0.0227,
+        "2021": 0.0154
+       }
+      }
+     },
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "condition failed: not stronger in the low tercile of liquidity",
+   "mechanism": "Retail investors treat stocks that repeatedly hit or touch the upper price limit as lottery tickets and pile in on the next days, while the limit itself delays price discovery and concentrates demand. The resulting overpricing of frequent limit-up stocks is corrected over the following weeks as the attention fades. Limit events are discrete flags that smooth 5-60 day price-volume features represent poorly.",
+   "direction": "Stocks with few recent limit-up hits outperform stocks with many.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    },
+    {
+     "split": "volatility",
+     "stronger_in": "high"
+    }
+   ]
+  },
+  {
+   "id": "H32",
+   "realizations": [
+    {
+     "name": "neg_limit_down_count_60",
+     "expression": "-ts_sum(limit_down, 60)",
+     "residual_ic": {
+      "2019": -0.0026,
+      "2020": 0.0034,
+      "2021": -0.0018
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_limit_down_decay_20",
+     "expression": "-decay_linear(limit_down, 20)",
+     "residual_ic": {
+      "2019": 0.001,
+      "2020": 0.0068,
+      "2021": -0.0038
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_limit_down_touch_120",
+     "expression": "-ts_sum(where(low / delay(close, 1) < 0.905, 1, 0), 120)",
+     "review": "MISMATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 2 realizations consistent",
+   "mechanism": "When a stock closes at the lower limit, sellers who could not exit are trapped and keep queuing sell orders on the following days, and holders facing margin calls or redemptions must sell regardless of price. This forced, delayed supply keeps depressing prices after limit-down events, beyond what returns alone reveal.",
+   "direction": "Stocks without recent limit-down events outperform stocks with them.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    },
+    {
+     "split": "momentum",
+     "stronger_in": "low"
+    }
+   ]
+  },
+  {
+   "id": "H33",
+   "realizations": [
+    {
+     "name": "neg_overnight_sum_120",
+     "expression": "-ts_sum(log(open / delay(close, 1)), 120)",
+     "residual_ic": {
+      "2019": -0.0173,
+      "2020": -0.012,
+      "2021": -0.0069
+     },
+     "sign": -1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": -0.0209,
+        "2020": -0.0238,
+        "2021": 0.0009
+       },
+       "high": {
+        "2019": -0.0331,
+        "2020": -0.0283,
+        "2021": -0.0144
+       }
+      },
+      "volatility": {
+       "low": {
+        "2019": -0.0248,
+        "2020": -0.0161,
+        "2021": -0.0
+       },
+       "high": {
+        "2019": -0.0242,
+        "2020": -0.0361,
+        "2021": -0.0131
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_overnight_rank_mean_120",
+     "expression": "-ts_mean(rank(log(open / delay(close, 1))), 120)",
+     "residual_ic": {
+      "2019": -0.0147,
+      "2020": -0.0138,
+      "2021": -0.0036
+     },
+     "sign": -1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": -0.019,
+        "2020": -0.0316,
+        "2021": -0.0026
+       },
+       "high": {
+        "2019": -0.0361,
+        "2020": -0.0375,
+        "2021": -0.0097
+       }
+      },
+      "volatility": {
+       "low": {
+        "2019": -0.0287,
+        "2020": -0.0179,
+        "2021": -0.0087
+       },
+       "high": {
+        "2019": -0.0246,
+        "2020": -0.039,
+        "2021": -0.0071
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_overnight_minus_intraday_250",
+     "expression": "-(ts_mean(log(open / delay(close, 1)), 250) - ts_mean(log(close / open), 250))",
+     "review": "MISMATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "condition failed: not stronger in the low tercile of liquidity",
+   "mechanism": "Retail investors place their buy orders before the open after reading overnight news and sentiment, so attention-driven demand shows up as persistent positive overnight returns, while institutions trade against it during the session. Stocks that have accumulated large overnight premiums over many months are overpriced by this sentiment and later underperform.",
+   "direction": "Stocks with low long-horizon cumulative overnight returns outperform.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    },
+    {
+     "split": "volatility",
+     "stronger_in": "high"
+    }
+   ]
+  },
+  {
+   "id": "H34",
+   "realizations": [
+    {
+     "name": "neg_dv_20_over_250",
+     "expression": "-log(ts_mean(dollar_volume, 20) / ts_mean(dollar_volume, 250))",
+     "residual_ic": {
+      "2019": 0.0009,
+      "2020": -0.0032,
+      "2021": -0.0006
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_dv_rank_shift_250",
+     "expression": "-(ts_mean(rank(dollar_volume), 20) - ts_mean(rank(dollar_volume), 250))",
+     "residual_ic": {
+      "2019": 0.0024,
+      "2020": -0.0035,
+      "2021": 0.0017
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_logdv_slope_250",
+     "expression": "-ts_slope(log(dollar_volume), 250)",
+     "residual_ic": {
+      "2019": 0.0109,
+      "2020": -0.0074,
+      "2021": -0.0085
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 3 realizations consistent",
+   "mechanism": "A stock whose trading activity has risen well above its own long-run norm, relative to other stocks, has recently become a retail attention target; new buyers bid it up and short-sale limits stop arbitrage. As attention reverts to its long-run level the price premium unwinds, and this year-scale shift in attention is invisible to 5-60 day volume ratios.",
+   "direction": "Stocks whose recent trading activity is low relative to their own one-year history outperform.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    },
+    {
+     "split": "momentum",
+     "stronger_in": "high"
+    }
+   ]
+  },
+  {
+   "id": "H35",
+   "realizations": [
+    {
+     "name": "neg_highvol_idio_sum_120",
+     "expression": "-ts_sum(where(volume > 1.5 * ts_mean(volume, 60), returns - mkt_ret, 0), 120)",
+     "residual_ic": {
+      "2019": 0.0078,
+      "2020": 0.0073,
+      "2021": -0.0004
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_topvol_rank_idio_60",
+     "expression": "-ts_sum(where(rank(volume / ts_mean(volume, 60)) > 0.8, returns - mkt_ret, 0), 60)",
+     "residual_ic": {
+      "2019": 0.0,
+      "2020": 0.0,
+      "2021": 0.0
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_dvweighted_index_idio_120",
+     "expression": "-ts_sum((returns - index_ret) * dollar_volume / ts_mean(dollar_volume, 120), 120)",
+     "review": "MISMATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 2 realizations consistent",
+   "mechanism": "Stock-specific price moves made on abnormally heavy volume are mostly driven by bursts of retail order flow rather than information, so the price pressure reverses afterwards; the earlier measurement (H23) showed high-volume stock-specific moves reverse, most strongly in illiquid names. Summing these flow-driven moves over a longer horizon captures pressure that has not yet unwound.",
+   "direction": "Stocks whose recent high-volume stock-specific returns were negative outperform those whose were positive.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    }
+   ]
+  },
+  {
+   "id": "H36",
+   "realizations": [
+    {
+     "name": "neg_gap_size_250",
+     "expression": "-ts_mean(abs(log(open / delay(close, 1))), 250)",
+     "residual_ic": {
+      "2019": 0.0024,
+      "2020": 0.0135,
+      "2021": 0.0039
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": 0.0251,
+        "2020": 0.0468,
+        "2021": 0.0286
+       },
+       "high": {
+        "2019": 0.0259,
+        "2020": 0.031,
+        "2021": 0.0111
+       }
+      },
+      "volatility": {
+       "low": {
+        "2019": 0.0208,
+        "2020": 0.041,
+        "2021": 0.0252
+       },
+       "high": {
+        "2019": 0.0221,
+        "2020": 0.0203,
+        "2021": 0.009
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_gap_q90_250",
+     "expression": "-ts_quantile(abs(log(open / delay(close, 1))), 250, 0.9)",
+     "residual_ic": {
+      "2019": 0.0031,
+      "2020": 0.0155,
+      "2021": 0.0035
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": 0.0245,
+        "2020": 0.0473,
+        "2021": 0.0318
+       },
+       "high": {
+        "2019": 0.0252,
+        "2020": 0.0338,
+        "2021": 0.0083
+       }
+      },
+      "volatility": {
+       "low": {
+        "2019": 0.0228,
+        "2020": 0.0427,
+        "2021": 0.0268
+       },
+       "high": {
+        "2019": 0.0205,
+        "2020": 0.0212,
+        "2021": 0.0084
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_big_gap_freq_250",
+     "expression": "-ts_mean(where(abs(log(open / delay(close, 1))) > 0.03, 1, 0), 250)",
+     "residual_ic": {
+      "2019": 0.0065,
+      "2020": 0.0134,
+      "2021": 0.0013
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": 0.0253,
+        "2020": 0.0419,
+        "2021": 0.0179
+       },
+       "high": {
+        "2019": 0.03,
+        "2020": 0.0333,
+        "2021": 0.0133
+       }
+      },
+      "volatility": {
+       "low": {
+        "2019": 0.0202,
+        "2020": 0.0383,
+        "2021": 0.0181
+       },
+       "high": {
+        "2019": 0.0257,
+        "2020": 0.0254,
+        "2021": 0.0126
+       }
+      }
+     },
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "condition failed: not stronger in the high tercile of volatility",
+   "mechanism": "Large overnight gaps are discrete jumps that holders cannot hedge or exit, because T+1 settlement and price limits stop them from reacting, while lottery-seeking retail investors overpay for jumpy names. This jump risk is separate from the diffusive idiosyncratic volatility already in the library. The diagnostics show gap size is negatively related to unexplained returns, most in illiquid stocks, and a year-long horizon makes the measure a stable trait rather than a short-term state.",
+   "direction": "Stocks with small and infrequent overnight gaps outperform.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    },
+    {
+     "split": "volatility",
+     "stronger_in": "high"
+    }
+   ]
+  }
+ ],
+ "accepted_cards": 0
+}

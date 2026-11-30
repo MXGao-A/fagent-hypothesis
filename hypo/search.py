@@ -72,6 +72,10 @@ def feedback(st: dict, last: int = 2) -> str:
                                  for k, d in r.get("conditional", {}).items())
                 lines.append(f"    {r['name']}: residual IC {ic}{' consistent' if r['consistent'] else ''}"
                              f"{'; ' + cond if cond else ''}")
+    lines.append("Most rejections come from a residual IC that is too small or changes sign: think about what the "
+                 "standard 5-60 day price-volume features cannot represent (other time scales, event flags such as "
+                 "limit hits, suspensions or listing age, market-relative behaviour, interactions), and use the measured "
+                 "low/high tercile numbers to refine where a mechanism is stronger.")
     lib = st["library"]
     lines.append(f"Accepted so far: {len(lib)} factors from {len({v['card'] for v in lib.values()})} cards: "
                  + ", ".join(f"{k} ({v['card']})" for k, v in lib.items()))

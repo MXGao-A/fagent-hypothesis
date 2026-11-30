@@ -1,0 +1,146 @@
+For each numbered formula below, follow the instructions; reply with one line per formula in the form
+"<number>: MATCH" or "<number>: MISMATCH" after your two-sentence description.
+
+[1] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_sum(limit_up, 120)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors treat stocks that repeatedly hit or touch the upper price limit as lottery tickets and pile in on the next days, while the limit itself delays price discovery and concentrates demand. The resulting overpricing of frequent limit-up stocks is corrected over the following weeks as the attention fades. Limit events are discrete flags that smooth 5-60 day price-volume features represent poorly. Stocks that should outperform: Stocks with few recent limit-up hits outperform stocks with many." 
+
+[2] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_sum(where(high / delay(close, 1) > 1.095, 1, 0), 60)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors treat stocks that repeatedly hit or touch the upper price limit as lottery tickets and pile in on the next days, while the limit itself delays price discovery and concentrates demand. The resulting overpricing of frequent limit-up stocks is corrected over the following weeks as the attention fades. Limit events are discrete flags that smooth 5-60 day price-volume features represent poorly. Stocks that should outperform: Stocks with few recent limit-up hits outperform stocks with many." 
+
+[3] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(limit_up, 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors treat stocks that repeatedly hit or touch the upper price limit as lottery tickets and pile in on the next days, while the limit itself delays price discovery and concentrates demand. The resulting overpricing of frequent limit-up stocks is corrected over the following weeks as the attention fades. Limit events are discrete flags that smooth 5-60 day price-volume features represent poorly. Stocks that should outperform: Stocks with few recent limit-up hits outperform stocks with many." 
+
+[4] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_sum(limit_down, 60)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"When a stock closes at the lower limit, sellers who could not exit are trapped and keep queuing sell orders on the following days, and holders facing margin calls or redemptions must sell regardless of price. This forced, delayed supply keeps depressing prices after limit-down events, beyond what returns alone reveal. Stocks that should outperform: Stocks without recent limit-down events outperform stocks with them." 
+
+[5] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_sum(where(low / delay(close, 1) < 0.905, 1, 0), 120)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"When a stock closes at the lower limit, sellers who could not exit are trapped and keep queuing sell orders on the following days, and holders facing margin calls or redemptions must sell regardless of price. This forced, delayed supply keeps depressing prices after limit-down events, beyond what returns alone reveal. Stocks that should outperform: Stocks without recent limit-down events outperform stocks with them." 
+
+[6] Here is a formula in a time-series expression language over daily stock data:
+
+    -decay_linear(limit_down, 20)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"When a stock closes at the lower limit, sellers who could not exit are trapped and keep queuing sell orders on the following days, and holders facing margin calls or redemptions must sell regardless of price. This forced, delayed supply keeps depressing prices after limit-down events, beyond what returns alone reveal. Stocks that should outperform: Stocks without recent limit-down events outperform stocks with them." 
+
+[7] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_sum(log(open / delay(close, 1)), 120)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors place their buy orders before the open after reading overnight news and sentiment, so attention-driven demand shows up as persistent positive overnight returns, while institutions trade against it during the session. Stocks that have accumulated large overnight premiums over many months are overpriced by this sentiment and later underperform. Stocks that should outperform: Stocks with low long-horizon cumulative overnight returns outperform." 
+
+[8] Here is a formula in a time-series expression language over daily stock data:
+
+    -(ts_mean(log(open / delay(close, 1)), 250) - ts_mean(log(close / open), 250))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors place their buy orders before the open after reading overnight news and sentiment, so attention-driven demand shows up as persistent positive overnight returns, while institutions trade against it during the session. Stocks that have accumulated large overnight premiums over many months are overpriced by this sentiment and later underperform. Stocks that should outperform: Stocks with low long-horizon cumulative overnight returns outperform." 
+
+[9] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(rank(log(open / delay(close, 1))), 120)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors place their buy orders before the open after reading overnight news and sentiment, so attention-driven demand shows up as persistent positive overnight returns, while institutions trade against it during the session. Stocks that have accumulated large overnight premiums over many months are overpriced by this sentiment and later underperform. Stocks that should outperform: Stocks with low long-horizon cumulative overnight returns outperform." 
+
+[10] Here is a formula in a time-series expression language over daily stock data:
+
+    -log(ts_mean(dollar_volume, 20) / ts_mean(dollar_volume, 250))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"A stock whose trading activity has risen well above its own long-run norm, relative to other stocks, has recently become a retail attention target; new buyers bid it up and short-sale limits stop arbitrage. As attention reverts to its long-run level the price premium unwinds, and this year-scale shift in attention is invisible to 5-60 day volume ratios. Stocks that should outperform: Stocks whose recent trading activity is low relative to their own one-year history outperform." 
+
+[11] Here is a formula in a time-series expression language over daily stock data:
+
+    -(ts_mean(rank(dollar_volume), 20) - ts_mean(rank(dollar_volume), 250))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"A stock whose trading activity has risen well above its own long-run norm, relative to other stocks, has recently become a retail attention target; new buyers bid it up and short-sale limits stop arbitrage. As attention reverts to its long-run level the price premium unwinds, and this year-scale shift in attention is invisible to 5-60 day volume ratios. Stocks that should outperform: Stocks whose recent trading activity is low relative to their own one-year history outperform." 
+
+[12] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_slope(log(dollar_volume), 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"A stock whose trading activity has risen well above its own long-run norm, relative to other stocks, has recently become a retail attention target; new buyers bid it up and short-sale limits stop arbitrage. As attention reverts to its long-run level the price premium unwinds, and this year-scale shift in attention is invisible to 5-60 day volume ratios. Stocks that should outperform: Stocks whose recent trading activity is low relative to their own one-year history outperform." 
+
+[13] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_sum(where(volume > 1.5 * ts_mean(volume, 60), returns - mkt_ret, 0), 120)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Stock-specific price moves made on abnormally heavy volume are mostly driven by bursts of retail order flow rather than information, so the price pressure reverses afterwards; the earlier measurement (H23) showed high-volume stock-specific moves reverse, most strongly in illiquid names. Summing these flow-driven moves over a longer horizon captures pressure that has not yet unwound. Stocks that should outperform: Stocks whose recent high-volume stock-specific returns were negative outperform those whose were positive." 
+
+[14] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_sum((returns - index_ret) * dollar_volume / ts_mean(dollar_volume, 120), 120)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Stock-specific price moves made on abnormally heavy volume are mostly driven by bursts of retail order flow rather than information, so the price pressure reverses afterwards; the earlier measurement (H23) showed high-volume stock-specific moves reverse, most strongly in illiquid names. Summing these flow-driven moves over a longer horizon captures pressure that has not yet unwound. Stocks that should outperform: Stocks whose recent high-volume stock-specific returns were negative outperform those whose were positive." 
+
+[15] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_sum(where(rank(volume / ts_mean(volume, 60)) > 0.8, returns - mkt_ret, 0), 60)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Stock-specific price moves made on abnormally heavy volume are mostly driven by bursts of retail order flow rather than information, so the price pressure reverses afterwards; the earlier measurement (H23) showed high-volume stock-specific moves reverse, most strongly in illiquid names. Summing these flow-driven moves over a longer horizon captures pressure that has not yet unwound. Stocks that should outperform: Stocks whose recent high-volume stock-specific returns were negative outperform those whose were positive." 
+
+[16] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(abs(log(open / delay(close, 1))), 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Large overnight gaps are discrete jumps that holders cannot hedge or exit, because T+1 settlement and price limits stop them from reacting, while lottery-seeking retail investors overpay for jumpy names. This jump risk is separate from the diffusive idiosyncratic volatility already in the library. The diagnostics show gap size is negatively related to unexplained returns, most in illiquid stocks, and a year-long horizon makes the measure a stable trait rather than a short-term state. Stocks that should outperform: Stocks with small and infrequent overnight gaps outperform." 
+
+[17] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_quantile(abs(log(open / delay(close, 1))), 250, 0.9)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Large overnight gaps are discrete jumps that holders cannot hedge or exit, because T+1 settlement and price limits stop them from reacting, while lottery-seeking retail investors overpay for jumpy names. This jump risk is separate from the diffusive idiosyncratic volatility already in the library. The diagnostics show gap size is negatively related to unexplained returns, most in illiquid stocks, and a year-long horizon makes the measure a stable trait rather than a short-term state. Stocks that should outperform: Stocks with small and infrequent overnight gaps outperform." 
+
+[18] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(where(abs(log(open / delay(close, 1))) > 0.03, 1, 0), 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Large overnight gaps are discrete jumps that holders cannot hedge or exit, because T+1 settlement and price limits stop them from reacting, while lottery-seeking retail investors overpay for jumpy names. This jump risk is separate from the diffusive idiosyncratic volatility already in the library. The diagnostics show gap size is negatively related to unexplained returns, most in illiquid stocks, and a year-long horizon makes the measure a stable trait rather than a short-term state. Stocks that should outperform: Stocks with small and infrequent overnight gaps outperform." 
