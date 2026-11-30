@@ -55,7 +55,8 @@ def table(basis) -> list[dict]:
 
 def render(rows: list[dict]) -> str:
     out = ["Unexplained-return diagnostics (screening years Y1-Y3; correlation of each descriptor with the part of",
-           "next-period returns that the 158 standard features cannot explain; |0.01| is already notable):",
+           "next-period returns that the 158 standard features cannot explain; |0.01| is already notable; each cell group",
+           "shows Y1 Y2 Y3):",
            f"{'descriptor':58s} {'all':>20s} {'low liquidity':>20s} {'high liquidity':>20s}"]
     for r in rows:
         cell = lambda d: " ".join(f"{v:+.3f}" for v in d.values())  # noqa: E731

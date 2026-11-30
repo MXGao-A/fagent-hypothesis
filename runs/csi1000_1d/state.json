@@ -553,6 +553,364 @@
     }
    ],
    "accepted_cards": 0
+  },
+  {
+   "round": 2,
+   "cards": [
+    {
+     "id": "H7",
+     "realizations": [
+      {
+       "name": "night_minus_day",
+       "expression": "-ts_mean(log(open/delay(close,1)) - log(close/open), 20)",
+       "residual_ic": {
+        "2019": -0.0135,
+        "2020": -0.0089,
+        "2021": -0.0081
+       },
+       "sign": -1.0,
+       "consistent": true,
+       "conditional": {
+        "liquidity": {
+         "low": {
+          "2019": -0.0347,
+          "2020": -0.0178,
+          "2021": -0.0086
+         },
+         "high": {
+          "2019": -0.0387,
+          "2020": -0.0097,
+          "2021": -0.0239
+         }
+        }
+       },
+       "review": "MATCH"
+      },
+      {
+       "name": "night_day_rank_gap",
+       "expression": "-ts_mean(rank(log(open/delay(close,1))) - rank(log(close/open)), 60)",
+       "residual_ic": {
+        "2019": -0.0128,
+        "2020": -0.0142,
+        "2021": -0.0041
+       },
+       "sign": -1.0,
+       "consistent": true,
+       "conditional": {
+        "liquidity": {
+         "low": {
+          "2019": -0.015,
+          "2020": -0.018,
+          "2021": -0.0023
+         },
+         "high": {
+          "2019": -0.0256,
+          "2020": -0.0188,
+          "2021": -0.0123
+         }
+        }
+       },
+       "review": "MATCH"
+      },
+      {
+       "name": "night_minus_day_vwap",
+       "expression": "-ts_mean(log(vwap/delay(close,1)) - log(close/vwap), 40)",
+       "review": "MISMATCH"
+      }
+     ],
+     "verdict": "rejected",
+     "reason": "condition failed: not stronger in the low tercile of liquidity",
+     "mechanism": "Retail investors place orders overnight and in the opening call auction after reading news and forums, so their buying shows up as positive overnight returns. Institutions and arbitrageurs then sell into this demand during the session, which produces negative intraday returns. A stock that keeps gapping up overnight and fading intraday has persistent retail buying pressure that leaves it overpriced, and the price corrects as the attention fades.",
+     "direction": "Stocks whose overnight returns are low relative to their intraday returns outperform. Stocks with persistently strong overnight gains and weak intraday sessions underperform.",
+     "conditions": [
+      {
+       "split": "liquidity",
+       "stronger_in": "low"
+      }
+     ]
+    },
+    {
+     "id": "H8",
+     "realizations": [
+      {
+       "name": "up_dollar_share",
+       "expression": "-ts_sum(where(returns > 0, dollar_volume, 0), 20) / ts_sum(dollar_volume, 20)",
+       "residual_ic": {
+        "2019": 0.0053,
+        "2020": 0.0012,
+        "2021": 0.0066
+       },
+       "sign": 1.0,
+       "consistent": false,
+       "conditional": {},
+       "review": "MATCH"
+      },
+      {
+       "name": "up_minus_down_volume",
+       "expression": "-(ts_sum(where(returns > 0, volume, 0), 60) - ts_sum(where(returns < 0, volume, 0), 60)) / ts_sum(volume, 60)",
+       "residual_ic": {
+        "2019": 0.0086,
+        "2020": 0.0059,
+        "2021": 0.0033
+       },
+       "sign": 1.0,
+       "consistent": true,
+       "conditional": {
+        "liquidity": {
+         "low": {
+          "2019": 0.0131,
+          "2020": -0.0018,
+          "2021": 0.0158
+         },
+         "high": {
+          "2019": 0.0211,
+          "2020": -0.0015,
+          "2021": 0.0134
+         }
+        }
+       },
+       "review": "MATCH"
+      },
+      {
+       "name": "intraday_up_value_share",
+       "expression": "-ts_sum(where(close > open, dollar_volume, 0), 40) / ts_sum(dollar_volume, 40)",
+       "residual_ic": {
+        "2019": 0.0076,
+        "2020": 0.0083,
+        "2021": 0.0053
+       },
+       "sign": 1.0,
+       "consistent": true,
+       "conditional": {
+        "liquidity": {
+         "low": {
+          "2019": 0.0237,
+          "2020": 0.0186,
+          "2021": 0.0171
+         },
+         "high": {
+          "2019": 0.0259,
+          "2020": 0.0083,
+          "2021": 0.0168
+         }
+        }
+       },
+       "review": "MATCH"
+      }
+     ],
+     "verdict": "rejected",
+     "reason": "condition failed: not stronger in the low tercile of liquidity",
+     "mechanism": "Attention-driven retail traders concentrate their buying on up days and chase rising prices, while their selling is spread more thinly. When a large share of a stock's traded value happens on up days, the price has been pushed up by one-sided demand rather than information. Institutions with short-sale constraints cannot lean against this, so the excess reverses slowly.",
+     "direction": "Stocks with a low share of traded value on up days outperform. Stocks where trading concentrates on up days underperform.",
+     "conditions": [
+      {
+       "split": "liquidity",
+       "stronger_in": "low"
+      }
+     ]
+    },
+    {
+     "id": "H9",
+     "realizations": [
+      {
+       "name": "beta_60",
+       "expression": "-ts_cov(returns, mkt_ret, 60) / (ts_std(mkt_ret, 60) * ts_std(mkt_ret, 60))",
+       "residual_ic": {
+        "2019": -0.0092,
+        "2020": 0.0008,
+        "2021": -0.0045
+       },
+       "sign": -1.0,
+       "consistent": false,
+       "conditional": {},
+       "review": "MATCH"
+      },
+      {
+       "name": "beta_index_120",
+       "expression": "-ts_corr(returns, index_ret, 120) * ts_std(returns, 120) / ts_std(index_ret, 120)",
+       "residual_ic": {
+        "2019": -0.0016,
+        "2020": 0.0025,
+        "2021": -0.0047
+       },
+       "sign": -1.0,
+       "consistent": false,
+       "conditional": {},
+       "review": "MATCH"
+      },
+      {
+       "name": "updown_beta_gap",
+       "expression": "-(ts_mean(where(mkt_ret > 0, returns, 0), 120) - ts_mean(where(mkt_ret < 0, returns, 0), 120))",
+       "residual_ic": {
+        "2019": -0.0015,
+        "2020": 0.0063,
+        "2021": -0.0053
+       },
+       "sign": -1.0,
+       "consistent": false,
+       "conditional": {},
+       "review": "MATCH"
+      }
+     ],
+     "verdict": "rejected",
+     "reason": "only 0 of 3 realizations consistent",
+     "mechanism": "Retail investors who want leverage, and who often cannot use margin or short, buy high-beta stocks to bet on market rallies. This bids them above fair value. Because arbitrage against many small high-beta names is costly, the overpricing persists and is corrected through lower future risk-adjusted returns.",
+     "direction": "Low-beta stocks outperform high-beta stocks.",
+     "conditions": [
+      {
+       "split": "liquidity",
+       "stronger_in": "low"
+      }
+     ]
+    },
+    {
+     "id": "H10",
+     "realizations": [
+      {
+       "name": "amihud_20",
+       "expression": "log(ts_mean(abs(returns) / dollar_volume, 20) + 0.0000000001)",
+       "residual_ic": {
+        "2019": 0.001,
+        "2020": -0.0004,
+        "2021": 0.0046
+       },
+       "sign": 1.0,
+       "consistent": false,
+       "conditional": {},
+       "review": "MATCH"
+      },
+      {
+       "name": "range_impact_60",
+       "expression": "log(ts_mean(log(high/low) / dollar_volume, 60) + 0.0000000001)",
+       "residual_ic": {
+        "2019": 0.0065,
+        "2020": 0.0003,
+        "2021": 0.0031
+       },
+       "sign": 1.0,
+       "consistent": false,
+       "conditional": {},
+       "review": "MATCH"
+      },
+      {
+       "name": "low_dollar_volume",
+       "expression": "-log(ts_median(dollar_volume, 120) + 1)",
+       "review": "MISMATCH"
+      }
+     ],
+     "verdict": "rejected",
+     "reason": "only 0 of 2 realizations consistent",
+     "mechanism": "Holders of thinly traded stocks bear price-impact risk, because they cannot exit quickly without moving the price, especially under T+1 and price limits. Investors demand compensation for this risk. Retail attention flows to liquid, heavily traded names, which leaves illiquid names underpriced, and the extra return arrives as a liquidity premium.",
+     "direction": "Stocks with high price impact per unit of traded value (illiquid stocks) outperform.",
+     "conditions": [
+      {
+       "split": "liquidity",
+       "stronger_in": "low"
+      }
+     ]
+    },
+    {
+     "id": "H11",
+     "realizations": [
+      {
+       "name": "volume_cv_20",
+       "expression": "-ts_std(volume, 20) / ts_mean(volume, 20)",
+       "residual_ic": {
+        "2019": 0.0094,
+        "2020": 0.0027,
+        "2021": 0.0002
+       },
+       "sign": 1.0,
+       "consistent": false,
+       "conditional": {},
+       "review": "MATCH"
+      },
+      {
+       "name": "log_dv_std_60",
+       "expression": "-ts_std(log(dollar_volume + 1), 60)",
+       "residual_ic": {
+        "2019": 0.0087,
+        "2020": 0.0171,
+        "2021": -0.0014
+       },
+       "sign": 1.0,
+       "consistent": false,
+       "conditional": {},
+       "review": "MATCH"
+      },
+      {
+       "name": "volume_peak_ratio",
+       "expression": "-log(ts_max(dollar_volume, 60) / (ts_median(dollar_volume, 60) + 1) + 1)",
+       "residual_ic": {
+        "2019": 0.0026,
+        "2020": 0.0081,
+        "2021": -0.0022
+       },
+       "sign": 1.0,
+       "consistent": false,
+       "conditional": {},
+       "review": "MATCH"
+      }
+     ],
+     "verdict": "rejected",
+     "reason": "only 0 of 3 realizations consistent",
+     "mechanism": "Stocks whose turnover jumps erratically from day to day are driven by bursts of retail speculation, and holders face uncertain liquidity. Retail speculators overpay for these attention-prone stocks, and arbitrage is limited, so they are overpriced on average. Calmer, steadily traded stocks are neglected and earn higher returns later.",
+     "direction": "Stocks with stable turnover (low variation in volume) outperform stocks with erratic turnover.",
+     "conditions": [
+      {
+       "split": "liquidity",
+       "stronger_in": "low"
+      }
+     ]
+    },
+    {
+     "id": "H12",
+     "realizations": [
+      {
+       "name": "breadth_corr_resid",
+       "expression": "-ts_corr(returns - mkt_ret, mkt_breadth, 60)",
+       "residual_ic": {
+        "2019": -0.0098,
+        "2020": 0.0018,
+        "2021": -0.0051
+       },
+       "sign": -1.0,
+       "consistent": false,
+       "conditional": {},
+       "review": "MATCH"
+      },
+      {
+       "name": "breadth_cov_scaled",
+       "expression": "-ts_cov(returns - mkt_ret, mkt_breadth, 120) / (ts_std(mkt_breadth, 120) * ts_std(mkt_breadth, 120))",
+       "residual_ic": {
+        "2019": -0.0014,
+        "2020": 0.0064,
+        "2021": -0.0032
+       },
+       "sign": 1.0,
+       "consistent": false,
+       "conditional": {},
+       "review": "MATCH"
+      },
+      {
+       "name": "breadth_gap_corr",
+       "expression": "-ts_corr(log(open/delay(close,1)), mkt_breadth, 120)",
+       "review": "MISMATCH"
+      }
+     ],
+     "verdict": "rejected",
+     "reason": "only 0 of 2 realizations consistent",
+     "mechanism": "Some stocks are held mostly by sentiment-driven retail traders, so their stock-specific returns rise on days when buying is broad and euphoric across the market (high breadth), beyond what the market return explains. This sensitivity to sentiment means the stocks are bid up in exuberant phases, and they underperform as the sentiment-driven premium decays.",
+     "direction": "Stocks whose market-adjusted returns move little with market breadth outperform. High sentiment-beta stocks underperform.",
+     "conditions": [
+      {
+       "split": "liquidity",
+       "stronger_in": "low"
+      }
+     ]
+    }
+   ],
+   "accepted_cards": 0
   }
  ],
  "diagnostics": [

@@ -1,0 +1,146 @@
+For each numbered formula below, follow the instructions; reply with one line per formula in the form
+"<number>: MATCH" or "<number>: MISMATCH" after your two-sentence description.
+
+[1] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(log(open/delay(close,1)) - log(close/open), 20)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors place orders overnight and in the opening call auction after reading news and forums, so their buying shows up as positive overnight returns. Institutions and arbitrageurs then sell into this demand during the session, which produces negative intraday returns. A stock that keeps gapping up overnight and fading intraday has persistent retail buying pressure that leaves it overpriced, and the price corrects as the attention fades. Stocks that should outperform: Stocks whose overnight returns are low relative to their intraday returns outperform. Stocks with persistently strong overnight gains and weak intraday sessions underperform." 
+
+[2] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(log(vwap/delay(close,1)) - log(close/vwap), 40)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors place orders overnight and in the opening call auction after reading news and forums, so their buying shows up as positive overnight returns. Institutions and arbitrageurs then sell into this demand during the session, which produces negative intraday returns. A stock that keeps gapping up overnight and fading intraday has persistent retail buying pressure that leaves it overpriced, and the price corrects as the attention fades. Stocks that should outperform: Stocks whose overnight returns are low relative to their intraday returns outperform. Stocks with persistently strong overnight gains and weak intraday sessions underperform." 
+
+[3] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(rank(log(open/delay(close,1))) - rank(log(close/open)), 60)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors place orders overnight and in the opening call auction after reading news and forums, so their buying shows up as positive overnight returns. Institutions and arbitrageurs then sell into this demand during the session, which produces negative intraday returns. A stock that keeps gapping up overnight and fading intraday has persistent retail buying pressure that leaves it overpriced, and the price corrects as the attention fades. Stocks that should outperform: Stocks whose overnight returns are low relative to their intraday returns outperform. Stocks with persistently strong overnight gains and weak intraday sessions underperform." 
+
+[4] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_sum(where(returns > 0, dollar_volume, 0), 20) / ts_sum(dollar_volume, 20)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Attention-driven retail traders concentrate their buying on up days and chase rising prices, while their selling is spread more thinly. When a large share of a stock's traded value happens on up days, the price has been pushed up by one-sided demand rather than information. Institutions with short-sale constraints cannot lean against this, so the excess reverses slowly. Stocks that should outperform: Stocks with a low share of traded value on up days outperform. Stocks where trading concentrates on up days underperform." 
+
+[5] Here is a formula in a time-series expression language over daily stock data:
+
+    -(ts_sum(where(returns > 0, volume, 0), 60) - ts_sum(where(returns < 0, volume, 0), 60)) / ts_sum(volume, 60)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Attention-driven retail traders concentrate their buying on up days and chase rising prices, while their selling is spread more thinly. When a large share of a stock's traded value happens on up days, the price has been pushed up by one-sided demand rather than information. Institutions with short-sale constraints cannot lean against this, so the excess reverses slowly. Stocks that should outperform: Stocks with a low share of traded value on up days outperform. Stocks where trading concentrates on up days underperform." 
+
+[6] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_sum(where(close > open, dollar_volume, 0), 40) / ts_sum(dollar_volume, 40)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Attention-driven retail traders concentrate their buying on up days and chase rising prices, while their selling is spread more thinly. When a large share of a stock's traded value happens on up days, the price has been pushed up by one-sided demand rather than information. Institutions with short-sale constraints cannot lean against this, so the excess reverses slowly. Stocks that should outperform: Stocks with a low share of traded value on up days outperform. Stocks where trading concentrates on up days underperform." 
+
+[7] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_cov(returns, mkt_ret, 60) / (ts_std(mkt_ret, 60) * ts_std(mkt_ret, 60))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors who want leverage, and who often cannot use margin or short, buy high-beta stocks to bet on market rallies. This bids them above fair value. Because arbitrage against many small high-beta names is costly, the overpricing persists and is corrected through lower future risk-adjusted returns. Stocks that should outperform: Low-beta stocks outperform high-beta stocks." 
+
+[8] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_corr(returns, index_ret, 120) * ts_std(returns, 120) / ts_std(index_ret, 120)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors who want leverage, and who often cannot use margin or short, buy high-beta stocks to bet on market rallies. This bids them above fair value. Because arbitrage against many small high-beta names is costly, the overpricing persists and is corrected through lower future risk-adjusted returns. Stocks that should outperform: Low-beta stocks outperform high-beta stocks." 
+
+[9] Here is a formula in a time-series expression language over daily stock data:
+
+    -(ts_mean(where(mkt_ret > 0, returns, 0), 120) - ts_mean(where(mkt_ret < 0, returns, 0), 120))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors who want leverage, and who often cannot use margin or short, buy high-beta stocks to bet on market rallies. This bids them above fair value. Because arbitrage against many small high-beta names is costly, the overpricing persists and is corrected through lower future risk-adjusted returns. Stocks that should outperform: Low-beta stocks outperform high-beta stocks." 
+
+[10] Here is a formula in a time-series expression language over daily stock data:
+
+    log(ts_mean(abs(returns) / dollar_volume, 20) + 0.0000000001)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Holders of thinly traded stocks bear price-impact risk, because they cannot exit quickly without moving the price, especially under T+1 and price limits. Investors demand compensation for this risk. Retail attention flows to liquid, heavily traded names, which leaves illiquid names underpriced, and the extra return arrives as a liquidity premium. Stocks that should outperform: Stocks with high price impact per unit of traded value (illiquid stocks) outperform." 
+
+[11] Here is a formula in a time-series expression language over daily stock data:
+
+    log(ts_mean(log(high/low) / dollar_volume, 60) + 0.0000000001)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Holders of thinly traded stocks bear price-impact risk, because they cannot exit quickly without moving the price, especially under T+1 and price limits. Investors demand compensation for this risk. Retail attention flows to liquid, heavily traded names, which leaves illiquid names underpriced, and the extra return arrives as a liquidity premium. Stocks that should outperform: Stocks with high price impact per unit of traded value (illiquid stocks) outperform." 
+
+[12] Here is a formula in a time-series expression language over daily stock data:
+
+    -log(ts_median(dollar_volume, 120) + 1)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Holders of thinly traded stocks bear price-impact risk, because they cannot exit quickly without moving the price, especially under T+1 and price limits. Investors demand compensation for this risk. Retail attention flows to liquid, heavily traded names, which leaves illiquid names underpriced, and the extra return arrives as a liquidity premium. Stocks that should outperform: Stocks with high price impact per unit of traded value (illiquid stocks) outperform." 
+
+[13] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_std(volume, 20) / ts_mean(volume, 20)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Stocks whose turnover jumps erratically from day to day are driven by bursts of retail speculation, and holders face uncertain liquidity. Retail speculators overpay for these attention-prone stocks, and arbitrage is limited, so they are overpriced on average. Calmer, steadily traded stocks are neglected and earn higher returns later. Stocks that should outperform: Stocks with stable turnover (low variation in volume) outperform stocks with erratic turnover." 
+
+[14] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_std(log(dollar_volume + 1), 60)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Stocks whose turnover jumps erratically from day to day are driven by bursts of retail speculation, and holders face uncertain liquidity. Retail speculators overpay for these attention-prone stocks, and arbitrage is limited, so they are overpriced on average. Calmer, steadily traded stocks are neglected and earn higher returns later. Stocks that should outperform: Stocks with stable turnover (low variation in volume) outperform stocks with erratic turnover." 
+
+[15] Here is a formula in a time-series expression language over daily stock data:
+
+    -log(ts_max(dollar_volume, 60) / (ts_median(dollar_volume, 60) + 1) + 1)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Stocks whose turnover jumps erratically from day to day are driven by bursts of retail speculation, and holders face uncertain liquidity. Retail speculators overpay for these attention-prone stocks, and arbitrage is limited, so they are overpriced on average. Calmer, steadily traded stocks are neglected and earn higher returns later. Stocks that should outperform: Stocks with stable turnover (low variation in volume) outperform stocks with erratic turnover." 
+
+[16] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_corr(returns - mkt_ret, mkt_breadth, 60)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Some stocks are held mostly by sentiment-driven retail traders, so their stock-specific returns rise on days when buying is broad and euphoric across the market (high breadth), beyond what the market return explains. This sensitivity to sentiment means the stocks are bid up in exuberant phases, and they underperform as the sentiment-driven premium decays. Stocks that should outperform: Stocks whose market-adjusted returns move little with market breadth outperform. High sentiment-beta stocks underperform." 
+
+[17] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_corr(log(open/delay(close,1)), mkt_breadth, 120)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Some stocks are held mostly by sentiment-driven retail traders, so their stock-specific returns rise on days when buying is broad and euphoric across the market (high breadth), beyond what the market return explains. This sensitivity to sentiment means the stocks are bid up in exuberant phases, and they underperform as the sentiment-driven premium decays. Stocks that should outperform: Stocks whose market-adjusted returns move little with market breadth outperform. High sentiment-beta stocks underperform." 
+
+[18] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_cov(returns - mkt_ret, mkt_breadth, 120) / (ts_std(mkt_breadth, 120) * ts_std(mkt_breadth, 120))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Some stocks are held mostly by sentiment-driven retail traders, so their stock-specific returns rise on days when buying is broad and euphoric across the market (high breadth), beyond what the market return explains. This sensitivity to sentiment means the stocks are bid up in exuberant phases, and they underperform as the sentiment-driven premium decays. Stocks that should outperform: Stocks whose market-adjusted returns move little with market breadth outperform. High sentiment-beta stocks underperform." 
