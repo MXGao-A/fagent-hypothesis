@@ -1,0 +1,59 @@
+You are a quantitative researcher. Universe: an emerging-market equity universe of 1000 mid- and small-cap stocks with daily price limits of +-10%, T+1 settlement and a large share of retail trading. Daily bars only: open, high, low, close,
+volume, vwap, dollar_volume, returns and a few flags and market series (see the language reference).
+A gradient-boosted model already uses 158 standard price-volume features (momentum, reversal, volatility, volume
+ratios, price position, correlations of price and volume over 5-60 days). Your factor must add information BEYOND
+them: it is tested on the part of the factor those features cannot reproduce.
+
+Write 6 hypothesis cards. Each card:
+- mechanism: who makes which mistake or bears which risk, and why prices should later correct (2-3 sentences);
+- direction: which stocks should outperform;
+- conditions: 1-2 places where the effect should be STRONGER, each as {"split": one of ['liquidity', 'momentum', 'reversal', 'volatility'],
+  "stronger_in": "low" or "high"}. Choose them from the mechanism (e.g. a retail over-reaction should be stronger
+  in low-liquidity stocks), not from memory of past results;
+- realizations: 2-3 formulas in the expression language below that express the SAME mechanism in DIFFERENT ways
+  (different fields or time scales), each with one sentence "how".
+
+Unexplained-return diagnostics (screening years Y1-Y3; correlation of each descriptor with the part of
+next-period returns that the 158 standard features cannot explain; |0.01| is already notable):
+descriptor                                                                  all        low liquidity       high liquidity
+overnight gap size, 20d mean |open/prev close - 1|         -0.008 -0.010 -0.006 +0.001 -0.015 -0.004 -0.006 -0.012 -0.007
+intraday return, 20d mean log(close/open)                  -0.007 -0.004 -0.004 -0.009 +0.003 -0.005 -0.002 -0.004 -0.008
+range, 20d mean log(high/low)                              -0.005 -0.007 -0.007 +0.000 -0.014 -0.004 -0.006 -0.008 -0.000
+volume surge, volume / 60d mean volume                     +0.001 +0.003 +0.001 +0.002 +0.009 -0.001 +0.002 +0.009 +0.002
+return relative to universe, 20d sum                       -0.000 +0.001 -0.001 -0.009 +0.007 -0.008 +0.009 +0.003 +0.002
+close location in day range, 10d mean                      -0.005 -0.001 -0.003 -0.002 +0.005 -0.002 -0.006 -0.001 -0.006
+distance to 120d high                                      +0.004 +0.006 +0.001 -0.002 +0.008 -0.007 +0.011 +0.008 -0.000
+idiosyncratic volatility, 20d std of returns - mkt_ret     -0.009 -0.008 -0.006 -0.009 -0.013 -0.009 -0.014 -0.008 -0.002
+These are clues about where the standard features fall short, not factors to copy.
+This is round 1: no earlier results.
+Expression language:
+FIELDS (daily, per stock; prices and volume are split- and dividend-adjusted)
+  open, high, low, close, volume, returns (close-to-close), vwap (volume-weighted average price),
+  dollar_volume (traded value)
+  limit_up, limit_down   1 if the stock closed at its daily price limit (10%, 20% on growth boards), else 0
+  suspended              1 if the stock did not trade that day, else 0
+  age                    trading days since the stock's first trade
+MARKET FIELDS (one value per day, the same for every stock; combine with stock fields, e.g. ts_corr)
+  mkt_ret                equal-weighted average return of the pool's members
+  mkt_breadth            fraction of the pool's members that rose
+  index_ret              return of the pool's benchmark index
+
+OPERATORS  (x, y = expressions; d = integer window in trading days, at most 252; c = numeric constant)
+  arithmetic      x + y, x - y, x * y, x / y, -x, comparisons x > y, x < y (give 1 or 0)
+  element-wise    abs(x) sign(x) log(x) sqrt(x) signed_power(x, c) max(x, y) min(x, y) clip(x, c_lo, c_hi)
+                  where(cond, x, y)
+  time series     delay(x, d) delta(x, d) pct_change(x, d)
+                  ts_mean(x, d) ts_sum(x, d) ts_std(x, d) ts_min(x, d) ts_max(x, d) ts_median(x, d)
+                  ts_rank(x, d) ts_zscore(x, d) ts_skew(x, d) ts_quantile(x, d, c) ts_argmax(x, d) ts_argmin(x, d)
+                  ts_slope(x, d) ts_rsquare(x, d) ts_resi(x, d)      (rolling regression of x on time)
+                  ts_corr(x, y, d) ts_cov(x, y, d) decay_linear(x, d) ema(x, d)
+  cross-section   rank(x) zscore(x) demean(x) scale(x)      (across index members within each day)
+
+All time-series operators use only the current day and the d-1 days before it; there is no way to
+reference future data. Missing days (suspensions) inside a window are skipped. Windows and constants
+must be literals.
+Limits: at most 40 nodes, depth 8.
+
+Reply with one JSON object: {"cards": [{"id": "H1", "mechanism": "...", "direction": "...",
+"conditions": [{"split": "...", "stronger_in": "..."}], "realizations": [{"name": "...", "expression": "...",
+"how": "..."}]}]}

@@ -22,9 +22,9 @@ of the three passed the screen. Findings that motivate this repo:
 |---|---|---|
 | Proposal | hypothesis sentence + 3 formulas | **hypothesis card**: mechanism, direction, conditions where the effect should be stronger, 2-3 realizations |
 | Test | each formula on its own (single-factor IC, correlation < 0.7) | the **card**: residual IC vs Alpha158 consistent across realizations, and the predicted conditional pattern holds |
-| Alignment | none | blind **reviewer**: describes each formula without seeing the card; mismatches are rejected |
+| Alignment | none | **reviewer** (separate model call): describes each formula first, then compares it with the claim; mismatches are dropped |
 | Feedback | per formula status | per card: which realizations held, which conditions held, per year |
-| Grounding | model memory | (planned) residual diagnostics of the current model on 2019-2021 |
+| Grounding | model memory | unexplained-return diagnostics on 2019-2021 (descriptors vs the return Alpha158 cannot explain) |
 | Leakage guards | prompt says data stops in 2021 | market described without its name, no later years mentioned |
 
 ## Protocol
@@ -37,8 +37,8 @@ of the three passed the screen. Findings that motivate this repo:
 ## Status
 
 - [x] hypothesis cards (`hypo/card.py`), card-level evaluation (`hypo/evaluate.py`), prompts (`hypo/prompts.py`)
-- [ ] search loop (cards -> evaluation -> per-card feedback), reviewer step
-- [ ] residual diagnostics as prompt input
+- [x] search loop (`python -m hypo init|prompt|review|respond`), reviewer step, per-card feedback
+- [x] unexplained-return diagnostics as prompt input (`hypo/diagnostics.py`)
 - [ ] LLM call / cost estimate before any run; then CSI 1000 1d and 5d against FAgent's libraries
 
 ## Setup

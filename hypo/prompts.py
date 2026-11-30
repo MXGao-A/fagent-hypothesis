@@ -3,14 +3,15 @@
 Two leakage guards, both on by default:
   * the market is described without its name ("an emerging equity market with daily price limits"), and no calendar
     year after the screening period is mentioned;
-  * the reviewer sees only a formula, never the card, so "does the formula express the hypothesis" is judged blind.
+  * the reviewer must first describe what a formula measures and only then compare it with the claim, so the
+    description is not anchored on the author's intent. It is a separate model call from the researcher.
 """
 
-MARKET = ("an emerging-market equity universe of {n} mid- and small-cap stocks with daily price limits of +-10%, "
+MARKET = ("an emerging-market equity universe of {n} {size} stocks with daily price limits of +-10%, "
           "T+1 settlement and a large share of retail trading")
 
 RESEARCHER = """You are a quantitative researcher. Universe: {market}. Daily bars only: open, high, low, close,
-volume, vwap, dollar_volume, returns, plus mkt_ret (equal-weighted universe return) and index_ret (index return).
+volume, vwap, dollar_volume, returns and a few flags and market series (see the language reference).
 A gradient-boosted model already uses 158 standard price-volume features (momentum, reversal, volatility, volume
 ratios, price position, correlations of price and volume over 5-60 days). Your factor must add information BEYOND
 them: it is tested on the part of the factor those features cannot reproduce.
