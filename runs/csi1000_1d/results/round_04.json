@@ -1,0 +1,335 @@
+{
+ "round": 4,
+ "cards": [
+  {
+   "id": "H19",
+   "realizations": [
+    {
+     "name": "path_efficiency_60",
+     "expression": "ts_sum(returns, 60) / ts_sum(abs(returns), 60)",
+     "residual_ic": {
+      "2019": 0.0031,
+      "2020": 0.0061,
+      "2021": -0.0013
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "trend_smoothness_90",
+     "expression": "sign(ts_slope(log(close), 90)) * ts_rsquare(log(close), 90)",
+     "residual_ic": {
+      "2019": 0.0078,
+      "2020": 0.0058,
+      "2021": -0.0095
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "discrete_momentum_120",
+     "expression": "(rank(ts_sum(returns, 120)) - 0.5) * rank(sign(ts_sum(returns, 120)) * (ts_mean(returns > 0, 120) - ts_mean(returns < 0, 120)))",
+     "residual_ic": {
+      "2019": -0.0032,
+      "2020": 0.0035,
+      "2021": 0.0039
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 3 realizations consistent",
+   "mechanism": "Investors with limited attention underreact to information that arrives as a steady stream of small price moves, but react fully (and often over-react) to the same information when it arrives in a few dramatic jumps. Trends built from many small same-direction days are therefore not yet fully priced and keep drifting, while jump-driven trends do not.",
+   "direction": "Stocks whose past trend was smooth and continuous in the up direction outperform; stocks with smooth, continuous declines underperform.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    }
+   ]
+  },
+  {
+   "id": "H20",
+   "realizations": [
+    {
+     "name": "close_vwap_premium_10",
+     "expression": "-ts_mean(log(close / vwap), 10)",
+     "residual_ic": {
+      "2019": 0.0059,
+      "2020": 0.0011,
+      "2021": 0.0061
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "close_vwap_range_20",
+     "expression": "-decay_linear((close - vwap) / (high - low + 0.001 * close), 20)",
+     "residual_ic": {
+      "2019": 0.0048,
+      "2020": 0.0028,
+      "2021": -0.0005
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "close_above_vwap_days_20",
+     "expression": "-ts_sum(close > vwap * 1.01, 20)",
+     "residual_ic": {
+      "2019": 0.0003,
+      "2020": 0.0063,
+      "2021": 0.0009
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 3 realizations consistent",
+   "mechanism": "In thin small caps, buying concentrated late in the session (retail chasing and attempts to mark the close) lifts the closing price above the price at which the day's volume actually traded. This closing premium is temporary price pressure, so stocks that repeatedly close above their VWAP give it back over the following days.",
+   "direction": "Stocks that habitually close below their VWAP outperform those that close above it.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    }
+   ]
+  },
+  {
+   "id": "H21",
+   "realizations": [
+    {
+     "name": "lag_mkt_corr_120",
+     "expression": "ts_corr(returns, delay(mkt_ret, 1), 120)",
+     "residual_ic": {
+      "2019": 0.0028,
+      "2020": -0.006,
+      "2021": 0.0016
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "lag_minus_contemp_index_60",
+     "expression": "ts_corr(returns, delay(index_ret, 1) + delay(index_ret, 2), 60) - ts_corr(returns, index_ret, 60)",
+     "residual_ic": {
+      "2019": -0.0021,
+      "2020": -0.0014,
+      "2021": -0.0084
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "lag_mkt_cov_scaled_90",
+     "expression": "ts_cov(returns, delay(mkt_ret, 1) + delay(mkt_ret, 2) + delay(mkt_ret, 3), 90) / (ts_std(returns, 90) * ts_std(mkt_ret, 90) + 0.0001)",
+     "residual_ic": {
+      "2019": 0.0044,
+      "2020": -0.0035,
+      "2021": -0.0059
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 3 realizations consistent",
+   "mechanism": "Neglected stocks with few informed followers incorporate market-wide news with a lag, so their returns respond to yesterday's market move rather than today's. Holders of such slow-adjusting stocks bear information and neglect risk and are compensated with higher subsequent returns.",
+   "direction": "Stocks with larger delayed (lagged) response to market returns outperform.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    }
+   ]
+  },
+  {
+   "id": "H22",
+   "realizations": [
+    {
+     "name": "cost_basis_gain_120",
+     "expression": "log(close * ts_sum(volume, 120) / ts_sum(dollar_volume, 120))",
+     "residual_ic": {
+      "2019": -0.0021,
+      "2020": 0.007,
+      "2021": -0.0053
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "cost_basis_gain_250",
+     "expression": "log(close * ts_sum(volume, 250) / ts_sum(dollar_volume, 250))",
+     "residual_ic": {
+      "2019": -0.0043,
+      "2020": 0.0085,
+      "2021": 0.0007
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "cost_basis_gain_ema_60",
+     "expression": "log(close / (ema(dollar_volume, 60) / ema(volume, 60)))",
+     "residual_ic": {
+      "2019": -0.0035,
+      "2020": -0.0001,
+      "2021": -0.0064
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 3 realizations consistent",
+   "mechanism": "Investors who bought at a lower cost basis are prone to the disposition effect: they sell winners too early to lock in gains, creating selling pressure that keeps prices below fundamental value when holders sit on unrealized gains. As this overhang is absorbed, prices of stocks with large unrealized gains drift upward, while stocks with unrealized losses are held too long and stay overpriced.",
+   "direction": "Stocks trading well above their volume-weighted average cost basis outperform those trading below it.",
+   "conditions": [
+    {
+     "split": "momentum",
+     "stronger_in": "low"
+    }
+   ]
+  },
+  {
+   "id": "H23",
+   "realizations": [
+    {
+     "name": "abvol_weighted_idio_ret_20",
+     "expression": "ts_sum((returns - mkt_ret) * (volume / ts_mean(volume, 60) - 1), 20)",
+     "residual_ic": {
+      "2019": -0.0045,
+      "2020": -0.0068,
+      "2021": -0.0031
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "highvol_minus_lowvol_idio_40",
+     "expression": "ts_sum(where(volume > ts_mean(volume, 60) * 1.5, returns - mkt_ret, 0), 40) - ts_sum(where(volume < ts_mean(volume, 60), returns - mkt_ret, 0), 40)",
+     "residual_ic": {
+      "2019": -0.006,
+      "2020": -0.0113,
+      "2021": -0.0041
+     },
+     "sign": -1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": -0.0332,
+        "2020": -0.0428,
+        "2021": -0.0366
+       },
+       "high": {
+        "2019": -0.0221,
+        "2020": -0.0392,
+        "2021": -0.0125
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "dv_weighted_idio_ret_60",
+     "expression": "ts_sum((returns - mkt_ret) * (dollar_volume / ts_mean(dollar_volume, 120) - 1), 60)",
+     "residual_ic": {
+      "2019": -0.0068,
+      "2020": -0.0097,
+      "2021": 0.0011
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 1 of 3 realizations consistent",
+   "mechanism": "Stock-specific moves that happen on heavy volume reflect informed trading and new information that is only partly priced, while moves on light volume are mostly liquidity-driven noise that reverts. Separating the idiosyncratic return by the volume it came with exposes a continuation component that plain return reversal features mix together.",
+   "direction": "Stocks whose recent idiosyncratic gains came on high volume (and losses on low volume) outperform.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    }
+   ]
+  },
+  {
+   "id": "H24",
+   "realizations": [
+    {
+     "name": "log_age_capped",
+     "expression": "log(clip(age, 1, 1000))",
+     "residual_ic": {
+      "2019": 0.0011,
+      "2020": -0.006,
+      "2021": 0.0037
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "young_hype_turnover",
+     "expression": "-(age < 750) * rank(ts_mean(dollar_volume, 20) / ts_mean(dollar_volume, 120))",
+     "residual_ic": {
+      "2019": -0.0011,
+      "2020": 0.0032,
+      "2021": -0.0043
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "young_runup_60",
+     "expression": "-(age < 500) * rank(ts_sum(returns, 60))",
+     "review": "MISMATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 2 realizations consistent",
+   "mechanism": "Recently listed small caps attract heavy retail hype and are bid far above value, while their float is small; as lock-ups expire and supply grows over the first years of trading, prices drift down. Older, seasoned stocks carry no such hype premium.",
+   "direction": "Seasoned (older) stocks outperform recently listed ones, especially recently listed stocks with heavy trading.",
+   "conditions": [
+    {
+     "split": "volatility",
+     "stronger_in": "high"
+    }
+   ]
+  }
+ ],
+ "accepted_cards": 0
+}

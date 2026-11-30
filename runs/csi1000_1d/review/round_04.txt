@@ -1,0 +1,146 @@
+For each numbered formula below, follow the instructions; reply with one line per formula in the form
+"<number>: MATCH" or "<number>: MISMATCH" after your two-sentence description.
+
+[1] Here is a formula in a time-series expression language over daily stock data:
+
+    ts_sum(returns, 60) / ts_sum(abs(returns), 60)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Investors with limited attention underreact to information that arrives as a steady stream of small price moves, but react fully (and often over-react) to the same information when it arrives in a few dramatic jumps. Trends built from many small same-direction days are therefore not yet fully priced and keep drifting, while jump-driven trends do not. Stocks that should outperform: Stocks whose past trend was smooth and continuous in the up direction outperform; stocks with smooth, continuous declines underperform." 
+
+[2] Here is a formula in a time-series expression language over daily stock data:
+
+    sign(ts_slope(log(close), 90)) * ts_rsquare(log(close), 90)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Investors with limited attention underreact to information that arrives as a steady stream of small price moves, but react fully (and often over-react) to the same information when it arrives in a few dramatic jumps. Trends built from many small same-direction days are therefore not yet fully priced and keep drifting, while jump-driven trends do not. Stocks that should outperform: Stocks whose past trend was smooth and continuous in the up direction outperform; stocks with smooth, continuous declines underperform." 
+
+[3] Here is a formula in a time-series expression language over daily stock data:
+
+    (rank(ts_sum(returns, 120)) - 0.5) * rank(sign(ts_sum(returns, 120)) * (ts_mean(returns > 0, 120) - ts_mean(returns < 0, 120)))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Investors with limited attention underreact to information that arrives as a steady stream of small price moves, but react fully (and often over-react) to the same information when it arrives in a few dramatic jumps. Trends built from many small same-direction days are therefore not yet fully priced and keep drifting, while jump-driven trends do not. Stocks that should outperform: Stocks whose past trend was smooth and continuous in the up direction outperform; stocks with smooth, continuous declines underperform." 
+
+[4] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(log(close / vwap), 10)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"In thin small caps, buying concentrated late in the session (retail chasing and attempts to mark the close) lifts the closing price above the price at which the day's volume actually traded. This closing premium is temporary price pressure, so stocks that repeatedly close above their VWAP give it back over the following days. Stocks that should outperform: Stocks that habitually close below their VWAP outperform those that close above it." 
+
+[5] Here is a formula in a time-series expression language over daily stock data:
+
+    -decay_linear((close - vwap) / (high - low + 0.001 * close), 20)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"In thin small caps, buying concentrated late in the session (retail chasing and attempts to mark the close) lifts the closing price above the price at which the day's volume actually traded. This closing premium is temporary price pressure, so stocks that repeatedly close above their VWAP give it back over the following days. Stocks that should outperform: Stocks that habitually close below their VWAP outperform those that close above it." 
+
+[6] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_sum(close > vwap * 1.01, 20)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"In thin small caps, buying concentrated late in the session (retail chasing and attempts to mark the close) lifts the closing price above the price at which the day's volume actually traded. This closing premium is temporary price pressure, so stocks that repeatedly close above their VWAP give it back over the following days. Stocks that should outperform: Stocks that habitually close below their VWAP outperform those that close above it." 
+
+[7] Here is a formula in a time-series expression language over daily stock data:
+
+    ts_corr(returns, delay(mkt_ret, 1), 120)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Neglected stocks with few informed followers incorporate market-wide news with a lag, so their returns respond to yesterday's market move rather than today's. Holders of such slow-adjusting stocks bear information and neglect risk and are compensated with higher subsequent returns. Stocks that should outperform: Stocks with larger delayed (lagged) response to market returns outperform." 
+
+[8] Here is a formula in a time-series expression language over daily stock data:
+
+    ts_corr(returns, delay(index_ret, 1) + delay(index_ret, 2), 60) - ts_corr(returns, index_ret, 60)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Neglected stocks with few informed followers incorporate market-wide news with a lag, so their returns respond to yesterday's market move rather than today's. Holders of such slow-adjusting stocks bear information and neglect risk and are compensated with higher subsequent returns. Stocks that should outperform: Stocks with larger delayed (lagged) response to market returns outperform." 
+
+[9] Here is a formula in a time-series expression language over daily stock data:
+
+    ts_cov(returns, delay(mkt_ret, 1) + delay(mkt_ret, 2) + delay(mkt_ret, 3), 90) / (ts_std(returns, 90) * ts_std(mkt_ret, 90) + 0.0001)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Neglected stocks with few informed followers incorporate market-wide news with a lag, so their returns respond to yesterday's market move rather than today's. Holders of such slow-adjusting stocks bear information and neglect risk and are compensated with higher subsequent returns. Stocks that should outperform: Stocks with larger delayed (lagged) response to market returns outperform." 
+
+[10] Here is a formula in a time-series expression language over daily stock data:
+
+    log(close * ts_sum(volume, 120) / ts_sum(dollar_volume, 120))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Investors who bought at a lower cost basis are prone to the disposition effect: they sell winners too early to lock in gains, creating selling pressure that keeps prices below fundamental value when holders sit on unrealized gains. As this overhang is absorbed, prices of stocks with large unrealized gains drift upward, while stocks with unrealized losses are held too long and stay overpriced. Stocks that should outperform: Stocks trading well above their volume-weighted average cost basis outperform those trading below it." 
+
+[11] Here is a formula in a time-series expression language over daily stock data:
+
+    log(close * ts_sum(volume, 250) / ts_sum(dollar_volume, 250))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Investors who bought at a lower cost basis are prone to the disposition effect: they sell winners too early to lock in gains, creating selling pressure that keeps prices below fundamental value when holders sit on unrealized gains. As this overhang is absorbed, prices of stocks with large unrealized gains drift upward, while stocks with unrealized losses are held too long and stay overpriced. Stocks that should outperform: Stocks trading well above their volume-weighted average cost basis outperform those trading below it." 
+
+[12] Here is a formula in a time-series expression language over daily stock data:
+
+    log(close / (ema(dollar_volume, 60) / ema(volume, 60)))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Investors who bought at a lower cost basis are prone to the disposition effect: they sell winners too early to lock in gains, creating selling pressure that keeps prices below fundamental value when holders sit on unrealized gains. As this overhang is absorbed, prices of stocks with large unrealized gains drift upward, while stocks with unrealized losses are held too long and stay overpriced. Stocks that should outperform: Stocks trading well above their volume-weighted average cost basis outperform those trading below it." 
+
+[13] Here is a formula in a time-series expression language over daily stock data:
+
+    ts_sum((returns - mkt_ret) * (volume / ts_mean(volume, 60) - 1), 20)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Stock-specific moves that happen on heavy volume reflect informed trading and new information that is only partly priced, while moves on light volume are mostly liquidity-driven noise that reverts. Separating the idiosyncratic return by the volume it came with exposes a continuation component that plain return reversal features mix together. Stocks that should outperform: Stocks whose recent idiosyncratic gains came on high volume (and losses on low volume) outperform." 
+
+[14] Here is a formula in a time-series expression language over daily stock data:
+
+    ts_sum(where(volume > ts_mean(volume, 60) * 1.5, returns - mkt_ret, 0), 40) - ts_sum(where(volume < ts_mean(volume, 60), returns - mkt_ret, 0), 40)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Stock-specific moves that happen on heavy volume reflect informed trading and new information that is only partly priced, while moves on light volume are mostly liquidity-driven noise that reverts. Separating the idiosyncratic return by the volume it came with exposes a continuation component that plain return reversal features mix together. Stocks that should outperform: Stocks whose recent idiosyncratic gains came on high volume (and losses on low volume) outperform." 
+
+[15] Here is a formula in a time-series expression language over daily stock data:
+
+    ts_sum((returns - mkt_ret) * (dollar_volume / ts_mean(dollar_volume, 120) - 1), 60)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Stock-specific moves that happen on heavy volume reflect informed trading and new information that is only partly priced, while moves on light volume are mostly liquidity-driven noise that reverts. Separating the idiosyncratic return by the volume it came with exposes a continuation component that plain return reversal features mix together. Stocks that should outperform: Stocks whose recent idiosyncratic gains came on high volume (and losses on low volume) outperform." 
+
+[16] Here is a formula in a time-series expression language over daily stock data:
+
+    log(clip(age, 1, 1000))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Recently listed small caps attract heavy retail hype and are bid far above value, while their float is small; as lock-ups expire and supply grows over the first years of trading, prices drift down. Older, seasoned stocks carry no such hype premium. Stocks that should outperform: Seasoned (older) stocks outperform recently listed ones, especially recently listed stocks with heavy trading." 
+
+[17] Here is a formula in a time-series expression language over daily stock data:
+
+    -(age < 750) * rank(ts_mean(dollar_volume, 20) / ts_mean(dollar_volume, 120))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Recently listed small caps attract heavy retail hype and are bid far above value, while their float is small; as lock-ups expire and supply grows over the first years of trading, prices drift down. Older, seasoned stocks carry no such hype premium. Stocks that should outperform: Seasoned (older) stocks outperform recently listed ones, especially recently listed stocks with heavy trading." 
+
+[18] Here is a formula in a time-series expression language over daily stock data:
+
+    -(age < 500) * rank(ts_sum(returns, 60))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Recently listed small caps attract heavy retail hype and are bid far above value, while their float is small; as lock-ups expire and supply grows over the first years of trading, prices drift down. Older, seasoned stocks carry no such hype premium. Stocks that should outperform: Seasoned (older) stocks outperform recently listed ones, especially recently listed stocks with heavy trading." 
