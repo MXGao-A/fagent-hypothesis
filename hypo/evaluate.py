@@ -3,7 +3,11 @@
 For every realization of a card:
   * residual IC: correlation with the ranked label of the part of the formula that Alpha158's principal components
     (and the factors accepted so far) cannot reproduce, per year (fagent.marginal.Basis);
-  * conditional residual IC: the same, within the low and the high tercile of each split variable of the card.
+  * conditional IC: the single-factor IC (formula vs ranked label, NOT the residual) within the low and the high
+    tercile of each split variable of the card. Conditions test the mechanism ("where is the effect stronger"), so
+    they use the raw effect; the residual measures novelty, and the share of an effect Alpha158 already captures
+    differs across terciles (e.g. Alpha158's volatility features absorb more of idiosyncratic volatility among
+    illiquid stocks), which would otherwise be mistaken for the mechanism.
 
 A card is ACCEPTED when
   1. consistency: at least 2 realizations have yearly residual ICs of one common sign in all three years, and their
@@ -31,11 +35,12 @@ def _ic(r: np.ndarray, y: np.ndarray) -> float:
     return float(r @ y) / d
 
 
-def conditional_ic(basis: Basis, res: list[np.ndarray], split_expr: str) -> dict[str, dict[int, float]]:
-    """Yearly residual IC within the low and the high tercile of a split variable."""
+def conditional_ic(basis: Basis, vals: list[np.ndarray], split_expr: str) -> dict[str, dict[int, float]]:
+    """Yearly IC of per-day vectors ``vals`` with the ranked label, within the low and the high tercile of a split
+    variable."""
     z = basis.zcol(split_expr)
     out = {"low": [], "high": []}
-    for s, r, y in zip(basis.slices, res, basis.y):
+    for s, r, y in zip(basis.slices, vals, basis.y):
         q = z[s]
         lo, hi = np.quantile(q, [1 / 3, 2 / 3])
         for name, m in (("low", q <= lo), ("high", q >= hi)):
@@ -58,7 +63,8 @@ def evaluate_card(basis: Basis, card: Card, min_ic: float = MIN_RESIDUAL_IC) -> 
         vals = np.array(list(ic.values()))
         sign = float(np.sign(vals.mean())) or 1.0
         consistent = bool(np.all(vals * sign > 0) and abs(vals.mean()) >= min_ic)
-        cond = {c.split: conditional_ic(basis, res, SPLITS[c.split]) for c in card.conditions} if consistent else {}
+        raw = [z[s] for s in basis.slices]
+        cond = {c.split: conditional_ic(basis, raw, SPLITS[c.split]) for c in card.conditions} if consistent else {}
         reals.append({"name": r.name, "expression": r.expression, "residual_ic": ic, "sign": sign,
                       "consistent": consistent, "conditional": cond, "_res": res})
     ok = [x for x in reals if x.get("consistent")]

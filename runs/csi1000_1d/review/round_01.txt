@@ -1,0 +1,146 @@
+For each numbered formula below, follow the instructions; reply with one line per formula in the form
+"<number>: MATCH" or "<number>: MISMATCH" after your two-sentence description.
+
+[1] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(abs(open / delay(close, 1) - 1), 20)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors react to overnight news and attention at the call auction, so they often buy (or dump) at the open at prices far from the previous close. T+1 settlement stops same-day exits, and arbitrage capital in illiquid names is thin, so these opening dislocations are not corrected right away. Stocks with a history of large overnight gaps carry an attention premium that decays in the following days. Stocks that should outperform: Stocks with small and stable overnight gaps outperform stocks with large or frequent gaps." 
+
+[2] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_std(log(open / delay(close, 1)), 40)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors react to overnight news and attention at the call auction, so they often buy (or dump) at the open at prices far from the previous close. T+1 settlement stops same-day exits, and arbitrage capital in illiquid names is thin, so these opening dislocations are not corrected right away. Stocks with a history of large overnight gaps carry an attention premium that decays in the following days. Stocks that should outperform: Stocks with small and stable overnight gaps outperform stocks with large or frequent gaps." 
+
+[3] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(max(open / delay(close, 1) - 1 - mkt_ret, 0), 10)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors react to overnight news and attention at the call auction, so they often buy (or dump) at the open at prices far from the previous close. T+1 settlement stops same-day exits, and arbitrage capital in illiquid names is thin, so these opening dislocations are not corrected right away. Stocks with a history of large overnight gaps carry an attention premium that decays in the following days. Stocks that should outperform: Stocks with small and stable overnight gaps outperform stocks with large or frequent gaps." 
+
+[4] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_std(returns - mkt_ret, 20)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail traders prefer lottery-like stocks with large stock-specific swings and extreme up days. Short-sale constraints stop informed traders from leaning against this demand, so these stocks become overpriced. Their prices then drift back as attention fades. Stocks that should outperform: Stocks with low idiosyncratic volatility and few extreme idiosyncratic up days outperform." 
+
+[5] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(ts_max(returns - mkt_ret, 20), 5)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail traders prefer lottery-like stocks with large stock-specific swings and extreme up days. Short-sale constraints stop informed traders from leaning against this demand, so these stocks become overpriced. Their prices then drift back as attention fades. Stocks that should outperform: Stocks with low idiosyncratic volatility and few extreme idiosyncratic up days outperform." 
+
+[6] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_skew(returns - index_ret, 60)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail traders prefer lottery-like stocks with large stock-specific swings and extreme up days. Short-sale constraints stop informed traders from leaning against this demand, so these stocks become overpriced. Their prices then drift back as attention fades. Stocks that should outperform: Stocks with low idiosyncratic volatility and few extreme idiosyncratic up days outperform." 
+
+[7] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_sum(limit_up, 20)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Limit-up closes act as attention magnets. Retail traders pile in and queue at the limit, expecting a continuation. Because of the price limit, the trading pressure spills into the following days. Once the queue is filled, the inflated price reverts. Stocks that should outperform: Stocks with few recent limit-up closes, or few failed limit attempts, outperform frequent limit hitters." 
+
+[8] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_sum(where(high / delay(close, 1) > 1.09, 1, 0) * (1 - limit_up), 20)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Limit-up closes act as attention magnets. Retail traders pile in and queue at the limit, expecting a continuation. Because of the price limit, the trading pressure spills into the following days. Once the queue is filled, the inflated price reverts. Stocks that should outperform: Stocks with few recent limit-up closes, or few failed limit attempts, outperform frequent limit hitters." 
+
+[9] Here is a formula in a time-series expression language over daily stock data:
+
+    -decay_linear(limit_up - limit_down, 10)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Limit-up closes act as attention magnets. Retail traders pile in and queue at the limit, expecting a continuation. Because of the price limit, the trading pressure spills into the following days. Once the queue is filled, the inflated price reverts. Stocks that should outperform: Stocks with few recent limit-up closes, or few failed limit attempts, outperform frequent limit hitters." 
+
+[10] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(close / vwap - 1, 10)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail buying tends to cluster late in the session and at the close, pushing the closing price above the day's volume-weighted fair value. Institutions do not hold this level, and it unwinds over the next sessions. A persistent close-above-vwap pattern therefore marks temporary price pressure, not information. Stocks that should outperform: Stocks whose closes sit at or below vwap and low in the day range outperform stocks that persistently close high." 
+
+[11] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean((close - low) / (high - low + 0.001 * close), 10)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail buying tends to cluster late in the session and at the close, pushing the closing price above the day's volume-weighted fair value. Institutions do not hold this level, and it unwinds over the next sessions. A persistent close-above-vwap pattern therefore marks temporary price pressure, not information. Stocks that should outperform: Stocks whose closes sit at or below vwap and low in the day range outperform stocks that persistently close high." 
+
+[12] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(log(close / open) - mkt_ret, 20)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail buying tends to cluster late in the session and at the close, pushing the closing price above the day's volume-weighted fair value. Institutions do not hold this level, and it unwinds over the next sessions. A persistent close-above-vwap pattern therefore marks temporary price pressure, not information. Stocks that should outperform: Stocks whose closes sit at or below vwap and low in the day range outperform stocks that persistently close high." 
+
+[13] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(log(high / low), 20)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"A wide intraday range relative to close-to-close movement signals heavy disagreement and speculative churning among retail traders. With short selling constrained, prices reflect the optimists' view, so stocks with high disagreement are overpriced and later underperform. Stocks that should outperform: Stocks with narrow intraday ranges, especially relative to their close-to-close volatility, outperform." 
+
+[14] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(log(high / low), 20) / (ts_std(returns, 20) + 0.001)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"A wide intraday range relative to close-to-close movement signals heavy disagreement and speculative churning among retail traders. With short selling constrained, prices reflect the optimists' view, so stocks with high disagreement are overpriced and later underperform. Stocks that should outperform: Stocks with narrow intraday ranges, especially relative to their close-to-close volatility, outperform." 
+
+[15] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(log(high / low) * dollar_volume / ts_mean(dollar_volume, 60), 20)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"A wide intraday range relative to close-to-close movement signals heavy disagreement and speculative churning among retail traders. With short selling constrained, prices reflect the optimists' view, so stocks with high disagreement are overpriced and later underperform. Stocks that should outperform: Stocks with narrow intraday ranges, especially relative to their close-to-close volatility, outperform." 
+
+[16] Here is a formula in a time-series expression language over daily stock data:
+
+    close / ts_max(high, 120)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Investors anchor on recent highs. They sell into strength near the high and are slow to accept good news that would push the price through it. This underreaction is corrected later as fundamentals keep confirming the price, so stocks near their highs drift upward. Stocks that should outperform: Stocks trading close to their 120-day to 250-day highs outperform stocks far below them." 
+
+[17] Here is a formula in a time-series expression language over daily stock data:
+
+    vwap / ts_max(vwap, 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Investors anchor on recent highs. They sell into strength near the high and are slow to accept good news that would push the price through it. This underreaction is corrected later as fundamentals keep confirming the price, so stocks near their highs drift upward. Stocks that should outperform: Stocks trading close to their 120-day to 250-day highs outperform stocks far below them." 
+
+[18] Here is a formula in a time-series expression language over daily stock data:
+
+    -(ts_max(close, 120) - close) / (ts_std(close, 120) + 0.001 * close)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Investors anchor on recent highs. They sell into strength near the high and are slow to accept good news that would push the price through it. This underreaction is corrected later as fundamentals keep confirming the price, so stocks near their highs drift upward. Stocks that should outperform: Stocks trading close to their 120-day to 250-day highs outperform stocks far below them." 

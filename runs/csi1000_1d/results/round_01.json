@@ -1,0 +1,551 @@
+{
+ "round": 1,
+ "cards": [
+  {
+   "id": "H1",
+   "realizations": [
+    {
+     "name": "gap_abs_mean",
+     "expression": "-ts_mean(abs(open / delay(close, 1) - 1), 20)",
+     "residual_ic": {
+      "2019": 0.0113,
+      "2020": 0.016,
+      "2021": 0.0092
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": 0.0253,
+        "2020": 0.0433,
+        "2021": 0.0401
+       },
+       "high": {
+        "2019": 0.0316,
+        "2020": 0.0268,
+        "2021": 0.0294
+       }
+      },
+      "volatility": {
+       "low": {
+        "2019": 0.0187,
+        "2020": 0.0229,
+        "2021": 0.0272
+       },
+       "high": {
+        "2019": 0.0288,
+        "2020": 0.0127,
+        "2021": 0.0206
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "gap_dispersion",
+     "expression": "-ts_std(log(open / delay(close, 1)), 40)",
+     "residual_ic": {
+      "2019": 0.0094,
+      "2020": 0.0135,
+      "2021": 0.0059
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": 0.0205,
+        "2020": 0.0357,
+        "2021": 0.0345
+       },
+       "high": {
+        "2019": 0.0238,
+        "2020": 0.0215,
+        "2021": 0.0224
+       }
+      },
+      "volatility": {
+       "low": {
+        "2019": 0.0177,
+        "2020": 0.0151,
+        "2021": 0.0293
+       },
+       "high": {
+        "2019": 0.0224,
+        "2020": 0.0115,
+        "2021": 0.0199
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "gap_up_chasing",
+     "expression": "-ts_mean(max(open / delay(close, 1) - 1 - mkt_ret, 0), 10)",
+     "review": "MISMATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "condition failed: not stronger in the high tercile of volatility",
+   "mechanism": "Retail investors react to overnight news and attention at the call auction, so they often buy (or dump) at the open at prices far from the previous close. T+1 settlement stops same-day exits, and arbitrage capital in illiquid names is thin, so these opening dislocations are not corrected right away. Stocks with a history of large overnight gaps carry an attention premium that decays in the following days.",
+   "direction": "Stocks with small and stable overnight gaps outperform stocks with large or frequent gaps.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    },
+    {
+     "split": "volatility",
+     "stronger_in": "high"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "realizations": [
+    {
+     "name": "idio_vol",
+     "expression": "-ts_std(returns - mkt_ret, 20)",
+     "residual_ic": {
+      "2019": 0.0202,
+      "2020": 0.0162,
+      "2021": 0.0144
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": 0.0582,
+        "2020": 0.0527,
+        "2021": 0.054
+       },
+       "high": {
+        "2019": 0.0534,
+        "2020": 0.0254,
+        "2021": 0.0325
+       }
+      },
+      "volatility": {
+       "low": {
+        "2019": 0.0428,
+        "2020": 0.0278,
+        "2021": 0.0391
+       },
+       "high": {
+        "2019": 0.0563,
+        "2020": 0.0158,
+        "2021": 0.0254
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "idio_max",
+     "expression": "-ts_mean(ts_max(returns - mkt_ret, 20), 5)",
+     "residual_ic": {
+      "2019": 0.0111,
+      "2020": 0.01,
+      "2021": 0.0089
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": 0.0374,
+        "2020": 0.04,
+        "2021": 0.047
+       },
+       "high": {
+        "2019": 0.0516,
+        "2020": 0.0245,
+        "2021": 0.0258
+       }
+      },
+      "volatility": {
+       "low": {
+        "2019": 0.0309,
+        "2020": 0.0215,
+        "2021": 0.0239
+       },
+       "high": {
+        "2019": 0.0385,
+        "2020": 0.0126,
+        "2021": 0.0155
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "idio_skew",
+     "expression": "-ts_skew(returns - index_ret, 60)",
+     "residual_ic": {
+      "2019": 0.0047,
+      "2020": 0.0016,
+      "2021": 0.0011
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "condition failed: not stronger in the high tercile of volatility",
+   "mechanism": "Retail traders prefer lottery-like stocks with large stock-specific swings and extreme up days. Short-sale constraints stop informed traders from leaning against this demand, so these stocks become overpriced. Their prices then drift back as attention fades.",
+   "direction": "Stocks with low idiosyncratic volatility and few extreme idiosyncratic up days outperform.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    },
+    {
+     "split": "volatility",
+     "stronger_in": "high"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "realizations": [
+    {
+     "name": "limitup_count",
+     "expression": "-ts_sum(limit_up, 20)",
+     "residual_ic": {
+      "2019": 0.0157,
+      "2020": 0.0031,
+      "2021": 0.0032
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": 0.0414,
+        "2020": 0.0336,
+        "2021": 0.0253
+       },
+       "high": {
+        "2019": 0.0543,
+        "2020": 0.0175,
+        "2021": 0.0194
+       }
+      },
+      "momentum": {
+       "low": {
+        "2019": 0.0584,
+        "2020": 0.0309,
+        "2021": 0.0303
+       },
+       "high": {
+        "2019": 0.0555,
+        "2020": 0.0165,
+        "2021": 0.0202
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "limit_touch_fail",
+     "expression": "-ts_sum(where(high / delay(close, 1) > 1.09, 1, 0) * (1 - limit_up), 20)",
+     "residual_ic": {
+      "2019": 0.0072,
+      "2020": 0.0068,
+      "2021": 0.0034
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": 0.0254,
+        "2020": 0.0235,
+        "2021": 0.0304
+       },
+       "high": {
+        "2019": 0.032,
+        "2020": 0.0218,
+        "2021": 0.0229
+       }
+      },
+      "momentum": {
+       "low": {
+        "2019": 0.0396,
+        "2020": 0.0237,
+        "2021": 0.0344
+       },
+       "high": {
+        "2019": 0.0392,
+        "2020": 0.0317,
+        "2021": 0.0209
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "limit_net_decay",
+     "expression": "-decay_linear(limit_up - limit_down, 10)",
+     "review": "MISMATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "condition failed: not stronger in the high tercile of momentum",
+   "mechanism": "Limit-up closes act as attention magnets. Retail traders pile in and queue at the limit, expecting a continuation. Because of the price limit, the trading pressure spills into the following days. Once the queue is filled, the inflated price reverts.",
+   "direction": "Stocks with few recent limit-up closes, or few failed limit attempts, outperform frequent limit hitters.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    },
+    {
+     "split": "momentum",
+     "stronger_in": "high"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "realizations": [
+    {
+     "name": "close_vs_vwap",
+     "expression": "-ts_mean(close / vwap - 1, 10)",
+     "residual_ic": {
+      "2019": 0.0081,
+      "2020": 0.0016,
+      "2021": 0.0065
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": 0.0181,
+        "2020": 0.0105,
+        "2021": 0.0027
+       },
+       "high": {
+        "2019": 0.0304,
+        "2020": 0.0026,
+        "2021": 0.0156
+       }
+      },
+      "volatility": {
+       "low": {
+        "2019": 0.0199,
+        "2020": 0.0043,
+        "2021": -0.0041
+       },
+       "high": {
+        "2019": 0.0296,
+        "2020": 0.0098,
+        "2021": 0.0187
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "close_location",
+     "expression": "-ts_mean((close - low) / (high - low + 0.001 * close), 10)",
+     "residual_ic": {
+      "2019": 0.0059,
+      "2020": 0.0004,
+      "2021": 0.0047
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "intraday_drift",
+     "expression": "-ts_mean(log(close / open) - mkt_ret, 20)",
+     "review": "MISMATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 1 of 2 realizations consistent",
+   "mechanism": "Retail buying tends to cluster late in the session and at the close, pushing the closing price above the day's volume-weighted fair value. Institutions do not hold this level, and it unwinds over the next sessions. A persistent close-above-vwap pattern therefore marks temporary price pressure, not information.",
+   "direction": "Stocks whose closes sit at or below vwap and low in the day range outperform stocks that persistently close high.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    },
+    {
+     "split": "volatility",
+     "stronger_in": "high"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "verdict": "rejected",
+   "reason": "fewer than 2 realizations match the mechanism",
+   "realizations": [
+    {
+     "name": "range_mean",
+     "expression": "-ts_mean(log(high / low), 20)",
+     "review": "MISMATCH"
+    },
+    {
+     "name": "range_turnover",
+     "expression": "-ts_mean(log(high / low) * dollar_volume / ts_mean(dollar_volume, 60), 20)",
+     "review": "MISMATCH"
+    }
+   ],
+   "mechanism": "A wide intraday range relative to close-to-close movement signals heavy disagreement and speculative churning among retail traders. With short selling constrained, prices reflect the optimists' view, so stocks with high disagreement are overpriced and later underperform.",
+   "direction": "Stocks with narrow intraday ranges, especially relative to their close-to-close volatility, outperform.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    },
+    {
+     "split": "reversal",
+     "stronger_in": "high"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "realizations": [
+    {
+     "name": "near_120d_high",
+     "expression": "close / ts_max(high, 120)",
+     "residual_ic": {
+      "2019": 0.0083,
+      "2020": 0.0131,
+      "2021": 0.0022
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "momentum": {
+       "low": {
+        "2019": 0.0305,
+        "2020": 0.0258,
+        "2021": 0.0188
+       },
+       "high": {
+        "2019": -0.0094,
+        "2020": 0.0194,
+        "2021": -0.0085
+       }
+      },
+      "volatility": {
+       "low": {
+        "2019": 0.0025,
+        "2020": 0.0203,
+        "2021": -0.0027
+       },
+       "high": {
+        "2019": -0.0135,
+        "2020": 0.0131,
+        "2021": -0.0094
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "near_250d_high_vwap",
+     "expression": "vwap / ts_max(vwap, 250)",
+     "residual_ic": {
+      "2019": 0.0114,
+      "2020": 0.0228,
+      "2021": 0.0113
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "momentum": {
+       "low": {
+        "2019": 0.0282,
+        "2020": 0.0332,
+        "2021": 0.0179
+       },
+       "high": {
+        "2019": 0.0035,
+        "2020": 0.0278,
+        "2021": 0.0025
+       }
+      },
+      "volatility": {
+       "low": {
+        "2019": -0.0067,
+        "2020": 0.028,
+        "2021": -0.004
+       },
+       "high": {
+        "2019": 0.0028,
+        "2020": 0.0293,
+        "2021": 0.0012
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "high_proximity_vol_adj",
+     "expression": "-(ts_max(close, 120) - close) / (ts_std(close, 120) + 0.001 * close)",
+     "residual_ic": {
+      "2019": 0.0088,
+      "2020": 0.0074,
+      "2021": 0.0018
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "momentum": {
+       "low": {
+        "2019": -0.0033,
+        "2020": -0.0092,
+        "2021": -0.0064
+       },
+       "high": {
+        "2019": -0.0153,
+        "2020": 0.0163,
+        "2021": -0.0221
+       }
+      },
+      "volatility": {
+       "low": {
+        "2019": -0.0059,
+        "2020": 0.0071,
+        "2021": -0.0136
+       },
+       "high": {
+        "2019": -0.0166,
+        "2020": 0.0132,
+        "2021": -0.0174
+       }
+      }
+     },
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "condition failed: not stronger in the high tercile of momentum",
+   "mechanism": "Investors anchor on recent highs. They sell into strength near the high and are slow to accept good news that would push the price through it. This underreaction is corrected later as fundamentals keep confirming the price, so stocks near their highs drift upward.",
+   "direction": "Stocks trading close to their 120-day to 250-day highs outperform stocks far below them.",
+   "conditions": [
+    {
+     "split": "momentum",
+     "stronger_in": "high"
+    },
+    {
+     "split": "volatility",
+     "stronger_in": "low"
+    }
+   ]
+  }
+ ],
+ "accepted_cards": 0
+}

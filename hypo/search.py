@@ -55,7 +55,7 @@ def workspace_and_basis(st: dict):
 def feedback(st: dict, last: int = 2) -> str:
     if not st["rounds"]:
         return "This is round 1: no earlier results."
-    lines = ["Results of earlier cards (residual IC per year Y1/Y2/Y3; conditions as low/high tercile residual IC):"]
+    lines = ["Results of earlier cards (residual IC per year Y1/Y2/Y3; conditions as single-factor IC in the low/high tercile):"]
     for rnd in st["rounds"][-last:]:
         for c in rnd["cards"]:
             lines.append(f"- {c['id']} [{c['verdict'].upper()}] {c.get('reason', '')} :: {c['mechanism'][:160]}")
