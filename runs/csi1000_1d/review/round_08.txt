@@ -1,0 +1,146 @@
+For each numbered formula below, follow the instructions; reply with one line per formula in the form
+"<number>: MATCH" or "<number>: MISMATCH" after your two-sentence description.
+
+[1] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(limit_up, 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Closing at the upper price limit is a salient event that ranks stocks on retail screens and news feeds. Speculative buyers keep crowding into names with a long record of limit-up closes and treat them as lottery tickets, so these stocks stay overpriced for months and earn low returns as the attention fades. The crowding is heaviest where retail turnover is largest, which in this universe is the actively traded, high-dollar-volume names: there the attention-driven buyers set the price, while thin names see too little flow to move far from value. Stocks that should outperform: Stocks with few limit-up closes over the past 6-12 months outperform stocks with many." 
+
+[2] Here is a formula in a time-series expression language over daily stock data:
+
+    -decay_linear(limit_up, 200)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Closing at the upper price limit is a salient event that ranks stocks on retail screens and news feeds. Speculative buyers keep crowding into names with a long record of limit-up closes and treat them as lottery tickets, so these stocks stay overpriced for months and earn low returns as the attention fades. The crowding is heaviest where retail turnover is largest, which in this universe is the actively traded, high-dollar-volume names: there the attention-driven buyers set the price, while thin names see too little flow to move far from value. Stocks that should outperform: Stocks with few limit-up closes over the past 6-12 months outperform stocks with many." 
+
+[3] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_sum(limit_up - ts_mean(limit_up, 5), 180)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Closing at the upper price limit is a salient event that ranks stocks on retail screens and news feeds. Speculative buyers keep crowding into names with a long record of limit-up closes and treat them as lottery tickets, so these stocks stay overpriced for months and earn low returns as the attention fades. The crowding is heaviest where retail turnover is largest, which in this universe is the actively traded, high-dollar-volume names: there the attention-driven buyers set the price, while thin names see too little flow to move far from value. Stocks that should outperform: Stocks with few limit-up closes over the past 6-12 months outperform stocks with many." 
+
+[4] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(rank(abs(log(open / delay(close, 1)))), 200)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Thin opening call auctions in illiquid stocks are dominated by retail orders placed overnight, so these stocks often open far from the previous close on order imbalance rather than news. A stock whose price habitually jumps at the open draws gamblers who like jumps, and holders cannot hedge or exit the jumps under T+1, so the stock is overpriced and earns low returns. The effect should be strongest where gaps stand out most and arbitrage is hardest: in otherwise calm, low-volatility stocks and in low-liquidity names with thin auctions. Stocks that should outperform: Stocks with small habitual opening gaps outperform stocks with large ones." 
+
+[5] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_median(abs(open / delay(close, 1) - 1), 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Thin opening call auctions in illiquid stocks are dominated by retail orders placed overnight, so these stocks often open far from the previous close on order imbalance rather than news. A stock whose price habitually jumps at the open draws gamblers who like jumps, and holders cannot hedge or exit the jumps under T+1, so the stock is overpriced and earns low returns. The effect should be strongest where gaps stand out most and arbitrage is hardest: in otherwise calm, low-volatility stocks and in low-liquidity names with thin auctions. Stocks that should outperform: Stocks with small habitual opening gaps outperform stocks with large ones." 
+
+[6] Here is a formula in a time-series expression language over daily stock data:
+
+    -ema(abs(log(open / delay(close, 1))), 120)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Thin opening call auctions in illiquid stocks are dominated by retail orders placed overnight, so these stocks often open far from the previous close on order imbalance rather than news. A stock whose price habitually jumps at the open draws gamblers who like jumps, and holders cannot hedge or exit the jumps under T+1, so the stock is overpriced and earns low returns. The effect should be strongest where gaps stand out most and arbitrage is hardest: in otherwise calm, low-volatility stocks and in low-liquidity names with thin auctions. Stocks that should outperform: Stocks with small habitual opening gaps outperform stocks with large ones." 
+
+[7] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_cov(returns, mkt_ret, 250) / (ts_std(mkt_ret, 250) * ts_std(mkt_ret, 250))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors who cannot use leverage or short sell get market exposure by buying high-beta stocks, which bids those stocks above the price their risk justifies (betting against beta). Institutions cannot easily short them to correct the price, so high-beta stocks earn lower risk-adjusted returns later. The overpricing should be strongest where retail flow is concentrated, in heavily traded stocks, and among volatile names, where the leverage substitute matters most. Stocks that should outperform: Low market-beta stocks outperform high market-beta stocks." 
+
+[8] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_corr(returns, index_ret, 180) * ts_std(returns, 180) / ts_std(index_ret, 180)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors who cannot use leverage or short sell get market exposure by buying high-beta stocks, which bids those stocks above the price their risk justifies (betting against beta). Institutions cannot easily short them to correct the price, so high-beta stocks earn lower risk-adjusted returns later. The overpricing should be strongest where retail flow is concentrated, in heavily traded stocks, and among volatile names, where the leverage substitute matters most. Stocks that should outperform: Low market-beta stocks outperform high market-beta stocks." 
+
+[9] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_corr(returns, mkt_breadth, 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors who cannot use leverage or short sell get market exposure by buying high-beta stocks, which bids those stocks above the price their risk justifies (betting against beta). Institutions cannot easily short them to correct the price, so high-beta stocks earn lower risk-adjusted returns later. The overpricing should be strongest where retail flow is concentrated, in heavily traded stocks, and among volatile names, where the leverage substitute matters most. Stocks that should outperform: Low market-beta stocks outperform high market-beta stocks." 
+
+[10] Here is a formula in a time-series expression language over daily stock data:
+
+    rank(ts_mean(abs(returns) / dollar_volume, 250))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Holding stocks with a large price impact per unit of trading is costly and risky for investors who may need to sell, so these stocks need a higher expected return (an illiquidity premium). The 158 features use volume only as ratios to its own history, so they cannot see how illiquid a stock is in level terms. The premium should be clearest in low-volatility stocks, where lottery overpricing of volatile small names does not offset it. Stocks that should outperform: Illiquid stocks (high price impact, low traded value) outperform liquid stocks." 
+
+[11] Here is a formula in a time-series expression language over daily stock data:
+
+    -log(ts_mean(dollar_volume, 250))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Holding stocks with a large price impact per unit of trading is costly and risky for investors who may need to sell, so these stocks need a higher expected return (an illiquidity premium). The 158 features use volume only as ratios to its own history, so they cannot see how illiquid a stock is in level terms. The premium should be clearest in low-volatility stocks, where lottery overpricing of volatile small names does not offset it. Stocks that should outperform: Illiquid stocks (high price impact, low traded value) outperform liquid stocks." 
+
+[12] Here is a formula in a time-series expression language over daily stock data:
+
+    ts_mean(rank(abs(returns) / dollar_volume), 120)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Holding stocks with a large price impact per unit of trading is costly and risky for investors who may need to sell, so these stocks need a higher expected return (an illiquidity premium). The 158 features use volume only as ratios to its own history, so they cannot see how illiquid a stock is in level terms. The premium should be clearest in low-volatility stocks, where lottery overpricing of volatile small names does not offset it. Stocks that should outperform: Illiquid stocks (high price impact, low traded value) outperform liquid stocks." 
+
+[13] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_sum(where(returns > 0, dollar_volume, 0), 250) / ts_sum(dollar_volume, 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"When a stock's trading value is concentrated on its up days for a long period, enthusiastic retail buyers are the marginal traders, and they push the price above value. Down days on light volume show that holders are reluctant to sell (the disposition effect), so the overpricing is not corrected right away and unwinds slowly over the following months. Retail buying frenzies are concentrated in heavily traded names, so the effect should be stronger in high-liquidity stocks. Stocks that should outperform: Stocks whose traded value is skewed toward down days outperform stocks whose traded value is skewed toward up days." 
+
+[14] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_corr(returns, log(volume), 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"When a stock's trading value is concentrated on its up days for a long period, enthusiastic retail buyers are the marginal traders, and they push the price above value. Down days on light volume show that holders are reluctant to sell (the disposition effect), so the overpricing is not corrected right away and unwinds slowly over the following months. Retail buying frenzies are concentrated in heavily traded names, so the effect should be stronger in high-liquidity stocks. Stocks that should outperform: Stocks whose traded value is skewed toward down days outperform stocks whose traded value is skewed toward up days." 
+
+[15] Here is a formula in a time-series expression language over daily stock data:
+
+    -log((ts_sum(where(returns > 0, volume, 0), 120) + 1) / (ts_sum(where(returns < 0, volume, 0), 120) + 1))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"When a stock's trading value is concentrated on its up days for a long period, enthusiastic retail buyers are the marginal traders, and they push the price above value. Down days on light volume show that holders are reluctant to sell (the disposition effect), so the overpricing is not corrected right away and unwinds slowly over the following months. Retail buying frenzies are concentrated in heavily traded names, so the effect should be stronger in high-liquidity stocks. Stocks that should outperform: Stocks whose traded value is skewed toward down days outperform stocks whose traded value is skewed toward up days." 
+
+[16] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_skew(returns - mkt_ret, 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors overpay for positively skewed stocks, whose rare large stock-specific gains look like a jackpot. The skew comes from the stock's own news and speculation, not from the market, so long-horizon idiosyncratic skewness marks persistent lottery demand that the 5-60 day volatility and momentum features cannot express. The demand concentrates in names with heavy retail turnover, so the effect should be stronger in high-liquidity stocks. Stocks that should outperform: Stocks with low (negative) idiosyncratic return skewness outperform those with high skewness." 
+
+[17] Here is a formula in a time-series expression language over daily stock data:
+
+    -(ts_quantile(returns - mkt_ret, 250, 0.95) + ts_quantile(returns - mkt_ret, 250, 0.05))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors overpay for positively skewed stocks, whose rare large stock-specific gains look like a jackpot. The skew comes from the stock's own news and speculation, not from the market, so long-horizon idiosyncratic skewness marks persistent lottery demand that the 5-60 day volatility and momentum features cannot express. The demand concentrates in names with heavy retail turnover, so the effect should be stronger in high-liquidity stocks. Stocks that should outperform: Stocks with low (negative) idiosyncratic return skewness outperform those with high skewness." 
+
+[18] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_skew(returns, 120)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail investors overpay for positively skewed stocks, whose rare large stock-specific gains look like a jackpot. The skew comes from the stock's own news and speculation, not from the market, so long-horizon idiosyncratic skewness marks persistent lottery demand that the 5-60 day volatility and momentum features cannot express. The demand concentrates in names with heavy retail turnover, so the effect should be stronger in high-liquidity stocks. Stocks that should outperform: Stocks with low (negative) idiosyncratic return skewness outperform those with high skewness." 

@@ -1,0 +1,343 @@
+{
+ "round": 8,
+ "cards": [
+  {
+   "id": "H43",
+   "realizations": [
+    {
+     "name": "neg_limit_up_freq_250",
+     "expression": "-ts_mean(limit_up, 250)",
+     "residual_ic": {
+      "2019": 0.0094,
+      "2020": 0.0048,
+      "2021": 0.0028
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": 0.0245,
+        "2020": 0.0344,
+        "2021": 0.01
+       },
+       "high": {
+        "2019": 0.0365,
+        "2020": 0.0306,
+        "2021": 0.0141
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_limit_up_decay_200",
+     "expression": "-decay_linear(limit_up, 200)",
+     "residual_ic": {
+      "2019": 0.0125,
+      "2020": 0.0051,
+      "2021": 0.0021
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": 0.0314,
+        "2020": 0.0388,
+        "2021": 0.0139
+       },
+       "high": {
+        "2019": 0.0423,
+        "2020": 0.0264,
+        "2021": 0.015
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_limit_up_rel_mkt_180",
+     "expression": "-ts_sum(limit_up - ts_mean(limit_up, 5), 180)",
+     "review": "MISMATCH"
+    }
+   ],
+   "verdict": "accepted",
+   "accept": [
+    "neg_limit_up_freq_250",
+    "neg_limit_up_decay_200"
+   ],
+   "mechanism": "Closing at the upper price limit is a salient event that ranks stocks on retail screens and news feeds. Speculative buyers keep crowding into names with a long record of limit-up closes and treat them as lottery tickets, so these stocks stay overpriced for months and earn low returns as the attention fades. The crowding is heaviest where retail turnover is largest, which in this universe is the actively traded, high-dollar-volume names: there the attention-driven buyers set the price, while thin names see too little flow to move far from value.",
+   "direction": "Stocks with few limit-up closes over the past 6-12 months outperform stocks with many.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "high"
+    }
+   ]
+  },
+  {
+   "id": "H44",
+   "realizations": [
+    {
+     "name": "neg_gap_rank_mean_200",
+     "expression": "-ts_mean(rank(abs(log(open / delay(close, 1)))), 200)",
+     "residual_ic": {
+      "2019": -0.004,
+      "2020": 0.0057,
+      "2021": 0.0021
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_gap_median_250",
+     "expression": "-ts_median(abs(open / delay(close, 1) - 1), 250)",
+     "residual_ic": {
+      "2019": -0.0084,
+      "2020": 0.0047,
+      "2021": 0.0078
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_gap_ema_120",
+     "expression": "-ema(abs(log(open / delay(close, 1))), 120)",
+     "residual_ic": {
+      "2019": 0.001,
+      "2020": 0.0113,
+      "2021": -0.0007
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 3 realizations consistent",
+   "mechanism": "Thin opening call auctions in illiquid stocks are dominated by retail orders placed overnight, so these stocks often open far from the previous close on order imbalance rather than news. A stock whose price habitually jumps at the open draws gamblers who like jumps, and holders cannot hedge or exit the jumps under T+1, so the stock is overpriced and earns low returns. The effect should be strongest where gaps stand out most and arbitrage is hardest: in otherwise calm, low-volatility stocks and in low-liquidity names with thin auctions.",
+   "direction": "Stocks with small habitual opening gaps outperform stocks with large ones.",
+   "conditions": [
+    {
+     "split": "volatility",
+     "stronger_in": "low"
+    },
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    }
+   ]
+  },
+  {
+   "id": "H45",
+   "realizations": [
+    {
+     "name": "neg_beta_mkt_250",
+     "expression": "-ts_cov(returns, mkt_ret, 250) / (ts_std(mkt_ret, 250) * ts_std(mkt_ret, 250))",
+     "residual_ic": {
+      "2019": -0.0078,
+      "2020": 0.0057,
+      "2021": -0.0049
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_beta_index_180",
+     "expression": "-ts_corr(returns, index_ret, 180) * ts_std(returns, 180) / ts_std(index_ret, 180)",
+     "residual_ic": {
+      "2019": -0.0067,
+      "2020": 0.0017,
+      "2021": -0.0069
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_breadth_corr_250",
+     "expression": "-ts_corr(returns, mkt_breadth, 250)",
+     "review": "MISMATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 2 realizations consistent",
+   "mechanism": "Retail investors who cannot use leverage or short sell get market exposure by buying high-beta stocks, which bids those stocks above the price their risk justifies (betting against beta). Institutions cannot easily short them to correct the price, so high-beta stocks earn lower risk-adjusted returns later. The overpricing should be strongest where retail flow is concentrated, in heavily traded stocks, and among volatile names, where the leverage substitute matters most.",
+   "direction": "Low market-beta stocks outperform high market-beta stocks.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "high"
+    },
+    {
+     "split": "volatility",
+     "stronger_in": "high"
+    }
+   ]
+  },
+  {
+   "id": "H46",
+   "realizations": [
+    {
+     "name": "amihud_rank_250",
+     "expression": "rank(ts_mean(abs(returns) / dollar_volume, 250))",
+     "residual_ic": {
+      "2019": -0.0046,
+      "2020": -0.0034,
+      "2021": 0.0036
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_log_dv_250",
+     "expression": "-log(ts_mean(dollar_volume, 250))",
+     "residual_ic": {
+      "2019": 0.0002,
+      "2020": 0.001,
+      "2021": 0.0044
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "amihud_rank_mean_120",
+     "expression": "ts_mean(rank(abs(returns) / dollar_volume), 120)",
+     "residual_ic": {
+      "2019": 0.0031,
+      "2020": -0.0025,
+      "2021": 0.0024
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 3 realizations consistent",
+   "mechanism": "Holding stocks with a large price impact per unit of trading is costly and risky for investors who may need to sell, so these stocks need a higher expected return (an illiquidity premium). The 158 features use volume only as ratios to its own history, so they cannot see how illiquid a stock is in level terms. The premium should be clearest in low-volatility stocks, where lottery overpricing of volatile small names does not offset it.",
+   "direction": "Illiquid stocks (high price impact, low traded value) outperform liquid stocks.",
+   "conditions": [
+    {
+     "split": "volatility",
+     "stronger_in": "low"
+    }
+   ]
+  },
+  {
+   "id": "H47",
+   "realizations": [
+    {
+     "name": "neg_updv_share_250",
+     "expression": "-ts_sum(where(returns > 0, dollar_volume, 0), 250) / ts_sum(dollar_volume, 250)",
+     "residual_ic": {
+      "2019": 0.0032,
+      "2020": 0.0001,
+      "2021": -0.0008
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_ret_vol_corr_250",
+     "expression": "-ts_corr(returns, log(volume), 250)",
+     "residual_ic": {
+      "2019": 0.0015,
+      "2020": 0.0037,
+      "2021": 0.0046
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_updown_vol_ratio_120",
+     "expression": "-log((ts_sum(where(returns > 0, volume, 0), 120) + 1) / (ts_sum(where(returns < 0, volume, 0), 120) + 1))",
+     "residual_ic": {
+      "2019": 0.0039,
+      "2020": -0.0006,
+      "2021": 0.001
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 3 realizations consistent",
+   "mechanism": "When a stock's trading value is concentrated on its up days for a long period, enthusiastic retail buyers are the marginal traders, and they push the price above value. Down days on light volume show that holders are reluctant to sell (the disposition effect), so the overpricing is not corrected right away and unwinds slowly over the following months. Retail buying frenzies are concentrated in heavily traded names, so the effect should be stronger in high-liquidity stocks.",
+   "direction": "Stocks whose traded value is skewed toward down days outperform stocks whose traded value is skewed toward up days.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "high"
+    }
+   ]
+  },
+  {
+   "id": "H48",
+   "realizations": [
+    {
+     "name": "neg_idio_skew_250",
+     "expression": "-ts_skew(returns - mkt_ret, 250)",
+     "residual_ic": {
+      "2019": -0.0071,
+      "2020": -0.0009,
+      "2021": -0.0005
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_tail_asym_250",
+     "expression": "-(ts_quantile(returns - mkt_ret, 250, 0.95) + ts_quantile(returns - mkt_ret, 250, 0.05))",
+     "residual_ic": {
+      "2019": 0.0028,
+      "2020": 0.0025,
+      "2021": -0.0032
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_skew_120",
+     "expression": "-ts_skew(returns, 120)",
+     "review": "MISMATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 2 realizations consistent",
+   "mechanism": "Retail investors overpay for positively skewed stocks, whose rare large stock-specific gains look like a jackpot. The skew comes from the stock's own news and speculation, not from the market, so long-horizon idiosyncratic skewness marks persistent lottery demand that the 5-60 day volatility and momentum features cannot express. The demand concentrates in names with heavy retail turnover, so the effect should be stronger in high-liquidity stocks.",
+   "direction": "Stocks with low (negative) idiosyncratic return skewness outperform those with high skewness.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "high"
+    }
+   ]
+  }
+ ],
+ "accepted_cards": 1
+}
