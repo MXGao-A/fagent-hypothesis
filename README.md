@@ -45,7 +45,7 @@ of the three passed the screen. Findings that motivate this repo:
 ## First run: CSI 1000, 1-day label
 
 10 rounds x 6 cards, each round written by a fresh model instance with no memory of this project and reviewed by
-another; 60 cards / 168 formulas (FAgent's LLM arm: 900 formulas).
+another; 60 cards / 180 formulas (FAgent's LLM arm: 900 formulas).
 
 - 6 cards accepted (10%), 15 factors: idiosyncratic volatility, proximity to the 180-250 day high, persistent
   overnight strength, persistent intraday weakness, closes below VWAP, frequency of limit-up closes.
