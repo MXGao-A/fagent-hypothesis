@@ -1,0 +1,146 @@
+For each numbered formula below, follow the instructions; reply with one line per formula in the form
+"<number>: MATCH" or "<number>: MISMATCH" after your two-sentence description.
+
+[1] Here is a formula in a time-series expression language over daily stock data:
+
+    ts_mean(open > delay(close, 1), 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Under T+1 settlement and price limits, news and institutional repricing collect overnight and land at the open. Stocks whose opening prices keep rising over many months are absorbing positive information that the market spreads into prices slowly, and intraday retail selling against that drift slows it down further. H33 measured the opposite sign of its own hypothesis (neg_overnight_sum had negative IC), so persistent overnight strength should continue rather than reverse, and the effect is strongest where institutions are active. Stocks that should outperform: Stocks with persistently strong overnight (close-to-open) returns over 4-12 months outperform." 
+
+[2] Here is a formula in a time-series expression language over daily stock data:
+
+    ts_mean(demean(log(open / delay(close, 1))), 180)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Under T+1 settlement and price limits, news and institutional repricing collect overnight and land at the open. Stocks whose opening prices keep rising over many months are absorbing positive information that the market spreads into prices slowly, and intraday retail selling against that drift slows it down further. H33 measured the opposite sign of its own hypothesis (neg_overnight_sum had negative IC), so persistent overnight strength should continue rather than reverse, and the effect is strongest where institutions are active. Stocks that should outperform: Stocks with persistently strong overnight (close-to-open) returns over 4-12 months outperform." 
+
+[3] Here is a formula in a time-series expression language over daily stock data:
+
+    decay_linear(rank(log(open / delay(close, 1))), 120)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Under T+1 settlement and price limits, news and institutional repricing collect overnight and land at the open. Stocks whose opening prices keep rising over many months are absorbing positive information that the market spreads into prices slowly, and intraday retail selling against that drift slows it down further. H33 measured the opposite sign of its own hypothesis (neg_overnight_sum had negative IC), so persistent overnight strength should continue rather than reverse, and the effect is strongest where institutions are active. Stocks that should outperform: Stocks with persistently strong overnight (close-to-open) returns over 4-12 months outperform." 
+
+[4] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_sum(abs(log(open / delay(close, 1))), 250) / ts_sum(abs(log(open / delay(close, 1))) + abs(log(close / open)), 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Lottery-seeking retail investors favour stocks whose price moves come in discrete overnight jumps, because a jump at the open looks like a jackpot that cannot be arbitraged away during the session. Price limits and T+1 settlement stop sophisticated holders from trading against this taste, so stocks whose volatility comes mostly from jumps stay overpriced. Measured by the share of total movement that happens overnight rather than by the size of the gaps, this is different from plain gap size (H36), which was strongest in quiet, illiquid names. Stocks that should outperform: Stocks with a low share of their total price movement coming from overnight jumps outperform." 
+
+[5] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(abs(log(open / delay(close, 1))), 120) / ts_mean(log(high / low), 120)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Lottery-seeking retail investors favour stocks whose price moves come in discrete overnight jumps, because a jump at the open looks like a jackpot that cannot be arbitraged away during the session. Price limits and T+1 settlement stop sophisticated holders from trading against this taste, so stocks whose volatility comes mostly from jumps stay overpriced. Measured by the share of total movement that happens overnight rather than by the size of the gaps, this is different from plain gap size (H36), which was strongest in quiet, illiquid names. Stocks that should outperform: Stocks with a low share of their total price movement coming from overnight jumps outperform." 
+
+[6] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_std(log(open / delay(close, 1)), 250) / ts_std(returns, 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Lottery-seeking retail investors favour stocks whose price moves come in discrete overnight jumps, because a jump at the open looks like a jackpot that cannot be arbitraged away during the session. Price limits and T+1 settlement stop sophisticated holders from trading against this taste, so stocks whose volatility comes mostly from jumps stay overpriced. Measured by the share of total movement that happens overnight rather than by the size of the gaps, this is different from plain gap size (H36), which was strongest in quiet, illiquid names. Stocks that should outperform: Stocks with a low share of their total price movement coming from overnight jumps outperform." 
+
+[7] Here is a formula in a time-series expression language over daily stock data:
+
+    log(min(age, 1500) + 20)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Newly listed stocks attract heavy retail speculation because they have a small float, a story and no long price history to anchor valuations. As lock-ups expire and the float grows, supply rises while the attention fades, so young stocks underperform until they become seasoned. The standard features cannot see listing age at all. Stocks that should outperform: Older, seasoned listings outperform recently listed stocks." 
+
+[8] Here is a formula in a time-series expression language over daily stock data:
+
+    -(age < 500)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Newly listed stocks attract heavy retail speculation because they have a small float, a story and no long price history to anchor valuations. As lock-ups expire and the float grows, supply rises while the attention fades, so young stocks underperform until they become seasoned. The standard features cannot see listing age at all. Stocks that should outperform: Older, seasoned listings outperform recently listed stocks." 
+
+[9] Here is a formula in a time-series expression language over daily stock data:
+
+    -(age < 750) * rank(ts_sum(limit_up, 252))
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Newly listed stocks attract heavy retail speculation because they have a small float, a story and no long price history to anchor valuations. As lock-ups expire and the float grows, supply rises while the attention fades, so young stocks underperform until they become seasoned. The standard features cannot see listing age at all. Stocks that should outperform: Older, seasoned listings outperform recently listed stocks." 
+
+[10] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_corr(returns, mkt_ret - index_ret, 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"When retail sentiment is hot, small caps as a group beat the benchmark, and stocks whose returns co-move with this small-cap-versus-benchmark spread are priced by sentiment-driven flows. Those flows overpay on average, so high-spread-beta stocks earn lower future returns. In H29 the spread beta was the only consistent realization, and it was stronger in liquid names, where these flows are large enough to move prices. Stocks that should outperform: Stocks with low sensitivity to the equal-weight minus benchmark return spread outperform." 
+
+[11] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_corr(returns - index_ret, mkt_ret - index_ret, 180)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"When retail sentiment is hot, small caps as a group beat the benchmark, and stocks whose returns co-move with this small-cap-versus-benchmark spread are priced by sentiment-driven flows. Those flows overpay on average, so high-spread-beta stocks earn lower future returns. In H29 the spread beta was the only consistent realization, and it was stronger in liquid names, where these flows are large enough to move prices. Stocks that should outperform: Stocks with low sensitivity to the equal-weight minus benchmark return spread outperform." 
+
+[12] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_cov(ema(returns, 5), ema(mkt_ret - index_ret, 5), 90) / ts_std(ema(mkt_ret - index_ret, 5), 90)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"When retail sentiment is hot, small caps as a group beat the benchmark, and stocks whose returns co-move with this small-cap-versus-benchmark spread are priced by sentiment-driven flows. Those flows overpay on average, so high-spread-beta stocks earn lower future returns. In H29 the spread beta was the only consistent realization, and it was stronger in liquid names, where these flows are large enough to move prices. Stocks that should outperform: Stocks with low sensitivity to the equal-weight minus benchmark return spread outperform." 
+
+[13] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(demean(log(close / open)), 180)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Under T+1, retail traders who buy during the session cannot sell until the next day, so momentum chasing shows up as persistent intraday buying pressure (close above open). That pressure is temporary demand rather than information, and it unwinds through weak returns later. The overnight results in H33 point the same way: price gains made intraday are the less reliable ones. Stocks that should outperform: Stocks with persistently weak intraday (open-to-close) returns over several months outperform those with persistently strong intraday returns." 
+
+[14] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(close > open, 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Under T+1, retail traders who buy during the session cannot sell until the next day, so momentum chasing shows up as persistent intraday buying pressure (close above open). That pressure is temporary demand rather than information, and it unwinds through weak returns later. The overnight results in H33 point the same way: price gains made intraday are the less reliable ones. Stocks that should outperform: Stocks with persistently weak intraday (open-to-close) returns over several months outperform those with persistently strong intraday returns." 
+
+[15] Here is a formula in a time-series expression language over daily stock data:
+
+    -decay_linear(rank(log(close / open)), 120)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Under T+1, retail traders who buy during the session cannot sell until the next day, so momentum chasing shows up as persistent intraday buying pressure (close above open). That pressure is temporary demand rather than information, and it unwinds through weak returns later. The overnight results in H33 point the same way: price gains made intraday are the less reliable ones. Stocks that should outperform: Stocks with persistently weak intraday (open-to-close) returns over several months outperform those with persistently strong intraday returns." 
+
+[16] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(demean(log(close / vwap)), 120)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail traders and short-term speculators pile into the last part of the session, which pushes closes above the day's volume-weighted price. A stock that closes above its own VWAP again and again is being marked up by late-day demand that does not reflect information, and the excess unwinds over time. Late-day order flow is concentrated in illiquid names, where it moves prices more. Stocks that should outperform: Stocks whose closes persistently sit at or below their daily VWAP outperform those that persistently close above VWAP." 
+
+[17] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(close > vwap, 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail traders and short-term speculators pile into the last part of the session, which pushes closes above the day's volume-weighted price. A stock that closes above its own VWAP again and again is being marked up by late-day demand that does not reflect information, and the excess unwinds over time. Late-day order flow is concentrated in illiquid names, where it moves prices more. Stocks that should outperform: Stocks whose closes persistently sit at or below their daily VWAP outperform those that persistently close above VWAP." 
+
+[18] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(log(close / vwap) / (log(high / low) + 0.001), 60)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Retail traders and short-term speculators pile into the last part of the session, which pushes closes above the day's volume-weighted price. A stock that closes above its own VWAP again and again is being marked up by late-day demand that does not reflect information, and the excess unwinds over time. Late-day order flow is concentrated in illiquid names, where it moves prices more. Stocks that should outperform: Stocks whose closes persistently sit at or below their daily VWAP outperform those that persistently close above VWAP." 

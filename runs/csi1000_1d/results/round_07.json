@@ -1,0 +1,504 @@
+{
+ "round": 7,
+ "cards": [
+  {
+   "id": "H37",
+   "realizations": [
+    {
+     "name": "overnight_pos_freq_250",
+     "expression": "ts_mean(open > delay(close, 1), 250)",
+     "residual_ic": {
+      "2019": 0.0085,
+      "2020": 0.0076,
+      "2021": 0.003
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": 0.0106,
+        "2020": 0.0163,
+        "2021": -0.0037
+       },
+       "high": {
+        "2019": 0.0247,
+        "2020": 0.0262,
+        "2021": 0.01
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "overnight_demean_mean_180",
+     "expression": "ts_mean(demean(log(open / delay(close, 1))), 180)",
+     "residual_ic": {
+      "2019": 0.0172,
+      "2020": 0.009,
+      "2021": 0.0029
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": 0.0188,
+        "2020": 0.0209,
+        "2021": -0.0046
+       },
+       "high": {
+        "2019": 0.0348,
+        "2020": 0.0284,
+        "2021": 0.0134
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "overnight_decay_120",
+     "expression": "decay_linear(rank(log(open / delay(close, 1))), 120)",
+     "residual_ic": {
+      "2019": 0.0147,
+      "2020": 0.0133,
+      "2021": 0.0026
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": 0.0186,
+        "2020": 0.0296,
+        "2021": 0.0037
+       },
+       "high": {
+        "2019": 0.0351,
+        "2020": 0.0346,
+        "2021": 0.0094
+       }
+      }
+     },
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "accepted",
+   "accept": [
+    "overnight_pos_freq_250",
+    "overnight_demean_mean_180",
+    "overnight_decay_120"
+   ],
+   "mechanism": "Under T+1 settlement and price limits, news and institutional repricing collect overnight and land at the open. Stocks whose opening prices keep rising over many months are absorbing positive information that the market spreads into prices slowly, and intraday retail selling against that drift slows it down further. H33 measured the opposite sign of its own hypothesis (neg_overnight_sum had negative IC), so persistent overnight strength should continue rather than reverse, and the effect is strongest where institutions are active.",
+   "direction": "Stocks with persistently strong overnight (close-to-open) returns over 4-12 months outperform.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "high"
+    }
+   ]
+  },
+  {
+   "id": "H38",
+   "realizations": [
+    {
+     "name": "neg_jump_share_250",
+     "expression": "-ts_sum(abs(log(open / delay(close, 1))), 250) / ts_sum(abs(log(open / delay(close, 1))) + abs(log(close / open)), 250)",
+     "residual_ic": {
+      "2019": 0.0052,
+      "2020": 0.012,
+      "2021": 0.0026
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "volatility": {
+       "low": {
+        "2019": 0.0124,
+        "2020": 0.025,
+        "2021": 0.0032
+       },
+       "high": {
+        "2019": 0.0192,
+        "2020": 0.0339,
+        "2021": 0.0088
+       }
+      },
+      "liquidity": {
+       "low": {
+        "2019": 0.0084,
+        "2020": 0.0213,
+        "2021": -0.0011
+       },
+       "high": {
+        "2019": 0.0292,
+        "2020": 0.0366,
+        "2021": 0.0071
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_gap_to_range_120",
+     "expression": "-ts_mean(abs(log(open / delay(close, 1))), 120) / ts_mean(log(high / low), 120)",
+     "residual_ic": {
+      "2019": 0.0073,
+      "2020": 0.013,
+      "2021": -0.0006
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_gap_var_share_250",
+     "expression": "-ts_std(log(open / delay(close, 1)), 250) / ts_std(returns, 250)",
+     "residual_ic": {
+      "2019": 0.0047,
+      "2020": 0.0097,
+      "2021": 0.0015
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "volatility": {
+       "low": {
+        "2019": 0.0085,
+        "2020": 0.0101,
+        "2021": -0.0032
+       },
+       "high": {
+        "2019": 0.018,
+        "2020": 0.0351,
+        "2021": 0.0135
+       }
+      },
+      "liquidity": {
+       "low": {
+        "2019": 0.0089,
+        "2020": 0.0078,
+        "2021": -0.0021
+       },
+       "high": {
+        "2019": 0.0275,
+        "2020": 0.0344,
+        "2021": 0.0107
+       }
+      }
+     },
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "condition failed: not stronger in the low tercile of volatility",
+   "mechanism": "Lottery-seeking retail investors favour stocks whose price moves come in discrete overnight jumps, because a jump at the open looks like a jackpot that cannot be arbitraged away during the session. Price limits and T+1 settlement stop sophisticated holders from trading against this taste, so stocks whose volatility comes mostly from jumps stay overpriced. Measured by the share of total movement that happens overnight rather than by the size of the gaps, this is different from plain gap size (H36), which was strongest in quiet, illiquid names.",
+   "direction": "Stocks with a low share of their total price movement coming from overnight jumps outperform.",
+   "conditions": [
+    {
+     "split": "volatility",
+     "stronger_in": "low"
+    },
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    }
+   ]
+  },
+  {
+   "id": "H39",
+   "realizations": [
+    {
+     "name": "log_age",
+     "expression": "log(min(age, 1500) + 20)",
+     "residual_ic": {
+      "2019": -0.0002,
+      "2020": -0.0056,
+      "2021": 0.0059
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "young_flag_500",
+     "expression": "-(age < 500)",
+     "residual_ic": {
+      "2019": 0.002,
+      "2020": -0.0015,
+      "2021": 0.0042
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "young_hot_252",
+     "expression": "-(age < 750) * rank(ts_sum(limit_up, 252))",
+     "review": "MISMATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 2 realizations consistent",
+   "mechanism": "Newly listed stocks attract heavy retail speculation because they have a small float, a story and no long price history to anchor valuations. As lock-ups expire and the float grows, supply rises while the attention fades, so young stocks underperform until they become seasoned. The standard features cannot see listing age at all.",
+   "direction": "Older, seasoned listings outperform recently listed stocks.",
+   "conditions": [
+    {
+     "split": "volatility",
+     "stronger_in": "high"
+    }
+   ]
+  },
+  {
+   "id": "H40",
+   "realizations": [
+    {
+     "name": "neg_spread_corr_250",
+     "expression": "-ts_corr(returns, mkt_ret - index_ret, 250)",
+     "residual_ic": {
+      "2019": 0.0005,
+      "2020": 0.015,
+      "2021": -0.0026
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_idio_spread_corr_180",
+     "expression": "-ts_corr(returns - index_ret, mkt_ret - index_ret, 180)",
+     "residual_ic": {
+      "2019": 0.0027,
+      "2020": 0.0123,
+      "2021": 0.0015
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": -0.002,
+        "2020": 0.0013,
+        "2021": -0.0239
+       },
+       "high": {
+        "2019": 0.0192,
+        "2020": 0.0462,
+        "2021": 0.0198
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_spread_beta_ema_90",
+     "expression": "-ts_cov(ema(returns, 5), ema(mkt_ret - index_ret, 5), 90) / ts_std(ema(mkt_ret - index_ret, 5), 90)",
+     "residual_ic": {
+      "2019": -0.0048,
+      "2020": 0.0134,
+      "2021": 0.0037
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 1 of 3 realizations consistent",
+   "mechanism": "When retail sentiment is hot, small caps as a group beat the benchmark, and stocks whose returns co-move with this small-cap-versus-benchmark spread are priced by sentiment-driven flows. Those flows overpay on average, so high-spread-beta stocks earn lower future returns. In H29 the spread beta was the only consistent realization, and it was stronger in liquid names, where these flows are large enough to move prices.",
+   "direction": "Stocks with low sensitivity to the equal-weight minus benchmark return spread outperform.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "high"
+    }
+   ]
+  },
+  {
+   "id": "H41",
+   "realizations": [
+    {
+     "name": "neg_intraday_demean_180",
+     "expression": "-ts_mean(demean(log(close / open)), 180)",
+     "residual_ic": {
+      "2019": -0.0106,
+      "2020": -0.0111,
+      "2021": -0.0037
+     },
+     "sign": -1.0,
+     "consistent": true,
+     "conditional": {
+      "volatility": {
+       "low": {
+        "2019": 0.0213,
+        "2020": 0.0057,
+        "2021": 0.0127
+       },
+       "high": {
+        "2019": 0.0265,
+        "2020": -0.0108,
+        "2021": 0.0098
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_intraday_pos_freq_250",
+     "expression": "-ts_mean(close > open, 250)",
+     "residual_ic": {
+      "2019": -0.0112,
+      "2020": -0.0124,
+      "2021": -0.0024
+     },
+     "sign": -1.0,
+     "consistent": true,
+     "conditional": {
+      "volatility": {
+       "low": {
+        "2019": 0.0089,
+        "2020": 0.0015,
+        "2021": 0.0187
+       },
+       "high": {
+        "2019": 0.0051,
+        "2020": -0.0227,
+        "2021": -0.0014
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_intraday_rank_decay_120",
+     "expression": "-decay_linear(rank(log(close / open)), 120)",
+     "residual_ic": {
+      "2019": -0.0137,
+      "2020": -0.0101,
+      "2021": -0.0002
+     },
+     "sign": -1.0,
+     "consistent": true,
+     "conditional": {
+      "volatility": {
+       "low": {
+        "2019": 0.0179,
+        "2020": -0.0054,
+        "2021": 0.0034
+       },
+       "high": {
+        "2019": 0.0135,
+        "2020": -0.0021,
+        "2021": 0.0182
+       }
+      }
+     },
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "accepted",
+   "accept": [
+    "neg_intraday_demean_180",
+    "neg_intraday_pos_freq_250",
+    "neg_intraday_rank_decay_120"
+   ],
+   "mechanism": "Under T+1, retail traders who buy during the session cannot sell until the next day, so momentum chasing shows up as persistent intraday buying pressure (close above open). That pressure is temporary demand rather than information, and it unwinds through weak returns later. The overnight results in H33 point the same way: price gains made intraday are the less reliable ones.",
+   "direction": "Stocks with persistently weak intraday (open-to-close) returns over several months outperform those with persistently strong intraday returns.",
+   "conditions": [
+    {
+     "split": "volatility",
+     "stronger_in": "high"
+    }
+   ]
+  },
+  {
+   "id": "H42",
+   "realizations": [
+    {
+     "name": "neg_close_vwap_mean_120",
+     "expression": "-ts_mean(demean(log(close / vwap)), 120)",
+     "residual_ic": {
+      "2019": -0.003,
+      "2020": -0.013,
+      "2021": 0.0017
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_close_above_vwap_freq_250",
+     "expression": "-ts_mean(close > vwap, 250)",
+     "residual_ic": {
+      "2019": -0.006,
+      "2020": -0.0124,
+      "2021": -0.0032
+     },
+     "sign": -1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": -0.0017,
+        "2020": -0.0184,
+        "2021": -0.006
+       },
+       "high": {
+        "2019": 0.0187,
+        "2020": -0.0213,
+        "2021": -0.0052
+       }
+      }
+     },
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_close_vwap_scaled_60",
+     "expression": "-ts_mean(log(close / vwap) / (log(high / low) + 0.001), 60)",
+     "residual_ic": {
+      "2019": -0.0041,
+      "2020": -0.0119,
+      "2021": -0.0003
+     },
+     "sign": -1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": 0.0073,
+        "2020": -0.0032,
+        "2021": -0.0038
+       },
+       "high": {
+        "2019": 0.0223,
+        "2020": -0.0235,
+        "2021": 0.0054
+       }
+      }
+     },
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "accepted",
+   "accept": [
+    "neg_close_above_vwap_freq_250",
+    "neg_close_vwap_scaled_60"
+   ],
+   "mechanism": "Retail traders and short-term speculators pile into the last part of the session, which pushes closes above the day's volume-weighted price. A stock that closes above its own VWAP again and again is being marked up by late-day demand that does not reflect information, and the excess unwinds over time. Late-day order flow is concentrated in illiquid names, where it moves prices more.",
+   "direction": "Stocks whose closes persistently sit at or below their daily VWAP outperform those that persistently close above VWAP.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    }
+   ]
+  }
+ ],
+ "accepted_cards": 3
+}

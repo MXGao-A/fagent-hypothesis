@@ -1,0 +1,50 @@
+{"cards": [
+{"id": "H37",
+ "mechanism": "Under T+1 settlement and price limits, news and institutional repricing collect overnight and land at the open. Stocks whose opening prices keep rising over many months are absorbing positive information that the market spreads into prices slowly, and intraday retail selling against that drift slows it down further. H33 measured the opposite sign of its own hypothesis (neg_overnight_sum had negative IC), so persistent overnight strength should continue rather than reverse, and the effect is strongest where institutions are active.",
+ "direction": "Stocks with persistently strong overnight (close-to-open) returns over 4-12 months outperform.",
+ "conditions": [{"split": "liquidity", "stronger_in": "high"}],
+ "realizations": [
+  {"name": "overnight_pos_freq_250", "expression": "ts_mean(open > delay(close, 1), 250)", "how": "The share of days in the past year with a positive opening gap, a sign-only measure of persistent overnight strength that big single gaps cannot dominate."},
+  {"name": "overnight_demean_mean_180", "expression": "ts_mean(demean(log(open / delay(close, 1))), 180)", "how": "The average overnight log return relative to the cross-section on each day, so overnight drift across the whole market is removed."},
+  {"name": "overnight_decay_120", "expression": "decay_linear(rank(log(open / delay(close, 1))), 120)", "how": "A linearly decaying average of the daily cross-sectional rank of overnight returns, weighting recent opening strength more."}]},
+{"id": "H38",
+ "mechanism": "Lottery-seeking retail investors favour stocks whose price moves come in discrete overnight jumps, because a jump at the open looks like a jackpot that cannot be arbitraged away during the session. Price limits and T+1 settlement stop sophisticated holders from trading against this taste, so stocks whose volatility comes mostly from jumps stay overpriced. Measured by the share of total movement that happens overnight rather than by the size of the gaps, this is different from plain gap size (H36), which was strongest in quiet, illiquid names.",
+ "direction": "Stocks with a low share of their total price movement coming from overnight jumps outperform.",
+ "conditions": [{"split": "volatility", "stronger_in": "low"}, {"split": "liquidity", "stronger_in": "low"}],
+ "realizations": [
+  {"name": "neg_jump_share_250", "expression": "-ts_sum(abs(log(open / delay(close, 1))), 250) / ts_sum(abs(log(open / delay(close, 1))) + abs(log(close / open)), 250)", "how": "The fraction of absolute log price movement over the past year that happened between close and the next open."},
+  {"name": "neg_gap_to_range_120", "expression": "-ts_mean(abs(log(open / delay(close, 1))), 120) / ts_mean(log(high / low), 120)", "how": "Average gap size scaled by the average intraday range, so it captures jumpiness relative to normal daily movement."},
+  {"name": "neg_gap_var_share_250", "expression": "-ts_std(log(open / delay(close, 1)), 250) / ts_std(returns, 250)", "how": "Overnight return dispersion relative to total close-to-close volatility over a year."}]},
+{"id": "H39",
+ "mechanism": "Newly listed stocks attract heavy retail speculation because they have a small float, a story and no long price history to anchor valuations. As lock-ups expire and the float grows, supply rises while the attention fades, so young stocks underperform until they become seasoned. The standard features cannot see listing age at all.",
+ "direction": "Older, seasoned listings outperform recently listed stocks.",
+ "conditions": [{"split": "volatility", "stronger_in": "high"}],
+ "realizations": [
+  {"name": "log_age", "expression": "log(min(age, 1500) + 20)", "how": "The log of the number of trading days since listing, capped so that the differences that matter come from young stocks."},
+  {"name": "young_flag_500", "expression": "-(age < 500)", "how": "A binary flag marking stocks listed within roughly the past two years as the expected losers."},
+  {"name": "young_hot_252", "expression": "-(age < 750) * rank(ts_sum(limit_up, 252))", "how": "Combines youth with recent limit-up episodes, which picks out the young listings with the most speculative heat."}]},
+{"id": "H40",
+ "mechanism": "When retail sentiment is hot, small caps as a group beat the benchmark, and stocks whose returns co-move with this small-cap-versus-benchmark spread are priced by sentiment-driven flows. Those flows overpay on average, so high-spread-beta stocks earn lower future returns. In H29 the spread beta was the only consistent realization, and it was stronger in liquid names, where these flows are large enough to move prices.",
+ "direction": "Stocks with low sensitivity to the equal-weight minus benchmark return spread outperform.",
+ "conditions": [{"split": "liquidity", "stronger_in": "high"}],
+ "realizations": [
+  {"name": "neg_spread_corr_250", "expression": "-ts_corr(returns, mkt_ret - index_ret, 250)", "how": "A one-year correlation of the stock's returns with the small-cap sentiment spread."},
+  {"name": "neg_idio_spread_corr_180", "expression": "-ts_corr(returns - index_ret, mkt_ret - index_ret, 180)", "how": "The correlation of benchmark-relative returns with the spread, which removes plain market exposure."},
+  {"name": "neg_spread_beta_ema_90", "expression": "-ts_cov(ema(returns, 5), ema(mkt_ret - index_ret, 5), 90) / ts_std(ema(mkt_ret - index_ret, 5), 90)", "how": "A smoothed, weekly-like sensitivity to the spread over a shorter window, which reduces noise from asynchronous daily trading."}]},
+{"id": "H41",
+ "mechanism": "Under T+1, retail traders who buy during the session cannot sell until the next day, so momentum chasing shows up as persistent intraday buying pressure (close above open). That pressure is temporary demand rather than information, and it unwinds through weak returns later. The overnight results in H33 point the same way: price gains made intraday are the less reliable ones.",
+ "direction": "Stocks with persistently weak intraday (open-to-close) returns over several months outperform those with persistently strong intraday returns.",
+ "conditions": [{"split": "volatility", "stronger_in": "high"}],
+ "realizations": [
+  {"name": "neg_intraday_demean_180", "expression": "-ts_mean(demean(log(close / open)), 180)", "how": "The average intraday log return relative to the cross-section over about nine months."},
+  {"name": "neg_intraday_pos_freq_250", "expression": "-ts_mean(close > open, 250)", "how": "The share of days in the past year on which the stock closed above its open."},
+  {"name": "neg_intraday_rank_decay_120", "expression": "-decay_linear(rank(log(close / open)), 120)", "how": "A decaying average of the daily cross-sectional rank of intraday returns."}]},
+{"id": "H42",
+ "mechanism": "Retail traders and short-term speculators pile into the last part of the session, which pushes closes above the day's volume-weighted price. A stock that closes above its own VWAP again and again is being marked up by late-day demand that does not reflect information, and the excess unwinds over time. Late-day order flow is concentrated in illiquid names, where it moves prices more.",
+ "direction": "Stocks whose closes persistently sit at or below their daily VWAP outperform those that persistently close above VWAP.",
+ "conditions": [{"split": "liquidity", "stronger_in": "low"}],
+ "realizations": [
+  {"name": "neg_close_vwap_mean_120", "expression": "-ts_mean(demean(log(close / vwap)), 120)", "how": "The average log distance of the close above VWAP relative to the cross-section over six months."},
+  {"name": "neg_close_above_vwap_freq_250", "expression": "-ts_mean(close > vwap, 250)", "how": "The share of days in the past year on which the stock closed above its VWAP."},
+  {"name": "neg_close_vwap_scaled_60", "expression": "-ts_mean(log(close / vwap) / (log(high / low) + 0.001), 60)", "how": "The close-minus-VWAP gap scaled by the day's range, so it measures late-day markup independently of volatility."}]}
+]}
