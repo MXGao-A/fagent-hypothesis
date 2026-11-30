@@ -1,0 +1,146 @@
+For each numbered formula below, follow the instructions; reply with one line per formula in the form
+"<number>: MATCH" or "<number>: MISMATCH" after your two-sentence description.
+
+[1] Here is a formula in a time-series expression language over daily stock data:
+
+    ts_corr(returns, delay(mkt_ret, 1), 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Neglected stocks with little analyst coverage and sparse institutional ownership take in market-wide news with a delay, because few traders watch them and many of their trades are retail orders placed after the fact. Investors who must hold them carry information and exit risk that nobody hedges, so the stocks are priced at a discount, and that discount pays a premium over long horizons. The standard features measure only a stock's own 5-60 day patterns, not how it responds with a lag to the market. Stocks that should outperform: Stocks whose returns load most on the previous day's market return (largest price delay) outperform." 
+
+[2] Here is a formula in a time-series expression language over daily stock data:
+
+    ts_corr(returns - index_ret, delay(index_ret, 1), 180)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Neglected stocks with little analyst coverage and sparse institutional ownership take in market-wide news with a delay, because few traders watch them and many of their trades are retail orders placed after the fact. Investors who must hold them carry information and exit risk that nobody hedges, so the stocks are priced at a discount, and that discount pays a premium over long horizons. The standard features measure only a stock's own 5-60 day patterns, not how it responds with a lag to the market. Stocks that should outperform: Stocks whose returns load most on the previous day's market return (largest price delay) outperform." 
+
+[3] Here is a formula in a time-series expression language over daily stock data:
+
+    abs(ts_corr(returns, delay(mkt_ret, 1), 250)) / (abs(ts_corr(returns, mkt_ret, 250)) + abs(ts_corr(returns, delay(mkt_ret, 1), 250)) + 0.01)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Neglected stocks with little analyst coverage and sparse institutional ownership take in market-wide news with a delay, because few traders watch them and many of their trades are retail orders placed after the fact. Investors who must hold them carry information and exit risk that nobody hedges, so the stocks are priced at a discount, and that discount pays a premium over long horizons. The standard features measure only a stock's own 5-60 day patterns, not how it responds with a lag to the market. Stocks that should outperform: Stocks whose returns load most on the previous day's market return (largest price delay) outperform." 
+
+[4] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean((high / delay(close, 1) > 1.095) * (1 - limit_up), 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"A stock that trades up to its upper price limit during the day but fails to close there (a broken limit board) shows that large holders used the speculative buying at the limit to sell. Retail traders read the touch as a sign of strength and keep buying these names, but repeated failures to hold the limit reveal persistent informed supply, so the prices are too high and later drift down. This is a different event from closing at the limit (H43) and cannot be built from standard 5-60 day bar features. Stocks that should outperform: Stocks that seldom touch the upper limit without closing there outperform; frequent broken-limit stocks underperform." 
+
+[5] Here is a formula in a time-series expression language over daily stock data:
+
+    -decay_linear((high / delay(close, 1) > 1.095) * (close / high < 0.97), 200)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"A stock that trades up to its upper price limit during the day but fails to close there (a broken limit board) shows that large holders used the speculative buying at the limit to sell. Retail traders read the touch as a sign of strength and keep buying these names, but repeated failures to hold the limit reveal persistent informed supply, so the prices are too high and later drift down. This is a different event from closing at the limit (H43) and cannot be built from standard 5-60 day bar features. Stocks that should outperform: Stocks that seldom touch the upper limit without closing there outperform; frequent broken-limit stocks underperform." 
+
+[6] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_sum((high / delay(close, 1) > 1.095) * (1 - limit_up), 250) / (ts_sum(high / delay(close, 1) > 1.095, 250) + 1)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"A stock that trades up to its upper price limit during the day but fails to close there (a broken limit board) shows that large holders used the speculative buying at the limit to sell. Retail traders read the touch as a sign of strength and keep buying these names, but repeated failures to hold the limit reveal persistent informed supply, so the prices are too high and later drift down. This is a different event from closing at the limit (H43) and cannot be built from standard 5-60 day bar features. Stocks that should outperform: Stocks that seldom touch the upper limit without closing there outperform; frequent broken-limit stocks underperform." 
+
+[7] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(log(high / low), 120) / (ts_std(returns, 120) + 0.001)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Heavy intraday retail churning makes stocks swing widely within the day while ending the day near where they started, so the daily range is large compared with close-to-close volatility. Such stocks draw speculative day traders whose attention-driven buying keeps them overpriced and carries large trading costs. As the attention fades, prices settle lower. The ratio of range to close-to-close volatility is not in the standard set, which holds the two only separately. Stocks that should outperform: Stocks with a low ratio of intraday range to close-to-close volatility outperform." 
+
+[8] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(log(high / low) - abs(log(close / delay(close, 1))), 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Heavy intraday retail churning makes stocks swing widely within the day while ending the day near where they started, so the daily range is large compared with close-to-close volatility. Such stocks draw speculative day traders whose attention-driven buying keeps them overpriced and carries large trading costs. As the attention fades, prices settle lower. The ratio of range to close-to-close volatility is not in the standard set, which holds the two only separately. Stocks that should outperform: Stocks with a low ratio of intraday range to close-to-close volatility outperform." 
+
+[9] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(rank(log(high / low)) - rank(abs(returns)), 180)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Heavy intraday retail churning makes stocks swing widely within the day while ending the day near where they started, so the daily range is large compared with close-to-close volatility. Such stocks draw speculative day traders whose attention-driven buying keeps them overpriced and carries large trading costs. As the attention fades, prices settle lower. The ratio of range to close-to-close volatility is not in the standard set, which holds the two only separately. Stocks that should outperform: Stocks with a low ratio of intraday range to close-to-close volatility outperform." 
+
+[10] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(limit_down, 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Stocks that repeatedly close at the lower price limit are distressed names, often with regulatory warnings, delisting risk or pledged-share margin calls. The limit locks sellers in, so supply that cannot clear builds up and keeps arriving over the following weeks. Retail holders anchor on the old prices and refuse to sell, which slows the price adjustment. The distress and the forced selling make these stocks underperform for a long time. Stocks that should outperform: Stocks with few lower-limit closes or touches over the past year outperform." 
+
+[11] Here is a formula in a time-series expression language over daily stock data:
+
+    -decay_linear(limit_down, 200)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Stocks that repeatedly close at the lower price limit are distressed names, often with regulatory warnings, delisting risk or pledged-share margin calls. The limit locks sellers in, so supply that cannot clear builds up and keeps arriving over the following weeks. Retail holders anchor on the old prices and refuse to sell, which slows the price adjustment. The distress and the forced selling make these stocks underperform for a long time. Stocks that should outperform: Stocks with few lower-limit closes or touches over the past year outperform." 
+
+[12] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(low / delay(close, 1) < 0.905, 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Stocks that repeatedly close at the lower price limit are distressed names, often with regulatory warnings, delisting risk or pledged-share margin calls. The limit locks sellers in, so supply that cannot clear builds up and keeps arriving over the following weeks. Retail holders anchor on the old prices and refuse to sell, which slows the price adjustment. The distress and the forced selling make these stocks underperform for a long time. Stocks that should outperform: Stocks with few lower-limit closes or touches over the past year outperform." 
+
+[13] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_std(log(dollar_volume + 1), 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Stocks whose trading activity comes in erratic bursts are driven by episodic retail attention such as hot topics, rumours and screen rankings. Each burst brings in optimistic buyers, while short-sale limits keep pessimists from pushing back, so these stocks stay overpriced relative to stocks with steady volume. The overpricing unwinds slowly. A long-window measure of volume instability adds information beyond the 5-60 day volume ratios. Stocks that should outperform: Stocks with stable trading value (low volume volatility) outperform." 
+
+[14] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_std(dollar_volume, 120) / (ts_mean(dollar_volume, 120) + 1)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Stocks whose trading activity comes in erratic bursts are driven by episodic retail attention such as hot topics, rumours and screen rankings. Each burst brings in optimistic buyers, while short-sale limits keep pessimists from pushing back, so these stocks stay overpriced relative to stocks with steady volume. The overpricing unwinds slowly. A long-window measure of volume instability adds information beyond the 5-60 day volume ratios. Stocks that should outperform: Stocks with stable trading value (low volume volatility) outperform." 
+
+[15] Here is a formula in a time-series expression language over daily stock data:
+
+    -ts_mean(abs(delta(log(volume + 1), 1)), 180)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"Stocks whose trading activity comes in erratic bursts are driven by episodic retail attention such as hot topics, rumours and screen rankings. Each burst brings in optimistic buyers, while short-sale limits keep pessimists from pushing back, so these stocks stay overpriced relative to stocks with steady volume. The overpricing unwinds slowly. A long-window measure of volume instability adds information beyond the 5-60 day volume ratios. Stocks that should outperform: Stocks with stable trading value (low volume volatility) outperform." 
+
+[16] Here is a formula in a time-series expression language over daily stock data:
+
+    ts_mean(where(mkt_ret < 0, returns - mkt_ret, 0), 250)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"On days when the market falls, retail investors panic and sell broadly, while informed and institutional holders support the stocks whose value they trust. Stocks that persistently beat the market on down days therefore have patient, informed holders, and their relative strength under stress reveals value that retail sellers ignore, so it keeps paying off afterwards. Standard features ignore how a stock behaves conditional on market direction. Stocks that should outperform: Stocks with the best average excess return on market-down days outperform." 
+
+[17] Here is a formula in a time-series expression language over daily stock data:
+
+    ts_sum(where(mkt_breadth < 0.3, returns - mkt_ret, 0), 180) / (ts_sum(mkt_breadth < 0.3, 180) + 1)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"On days when the market falls, retail investors panic and sell broadly, while informed and institutional holders support the stocks whose value they trust. Stocks that persistently beat the market on down days therefore have patient, informed holders, and their relative strength under stress reveals value that retail sellers ignore, so it keeps paying off afterwards. Standard features ignore how a stock behaves conditional on market direction. Stocks that should outperform: Stocks with the best average excess return on market-down days outperform." 
+
+[18] Here is a formula in a time-series expression language over daily stock data:
+
+    decay_linear(where(index_ret < -0.01, returns - index_ret, 0), 120)
+
+In two sentences: what does it measure, and which stocks get the highest values? Do not guess the author's intent.
+Then, on a new line, answer "MATCH" or "MISMATCH": does that description agree with this claim:
+"On days when the market falls, retail investors panic and sell broadly, while informed and institutional holders support the stocks whose value they trust. Stocks that persistently beat the market on down days therefore have patient, informed holders, and their relative strength under stress reveals value that retail sellers ignore, so it keeps paying off afterwards. Standard features ignore how a stock behaves conditional on market direction. Stocks that should outperform: Stocks with the best average excess return on market-down days outperform." 

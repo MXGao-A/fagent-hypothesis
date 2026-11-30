@@ -1,0 +1,327 @@
+{
+ "round": 9,
+ "cards": [
+  {
+   "id": "H49",
+   "realizations": [
+    {
+     "name": "lag_mkt_corr_250",
+     "expression": "ts_corr(returns, delay(mkt_ret, 1), 250)",
+     "residual_ic": {
+      "2019": -0.0,
+      "2020": -0.0042,
+      "2021": -0.0017
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "lag_index_corr_180",
+     "expression": "ts_corr(returns - index_ret, delay(index_ret, 1), 180)",
+     "residual_ic": {
+      "2019": 0.0022,
+      "2020": -0.0059,
+      "2021": 0.0004
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "delay_share_250",
+     "expression": "abs(ts_corr(returns, delay(mkt_ret, 1), 250)) / (abs(ts_corr(returns, mkt_ret, 250)) + abs(ts_corr(returns, delay(mkt_ret, 1), 250)) + 0.01)",
+     "residual_ic": {
+      "2019": -0.0001,
+      "2020": 0.0004,
+      "2021": -0.0069
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 3 realizations consistent",
+   "mechanism": "Neglected stocks with little analyst coverage and sparse institutional ownership take in market-wide news with a delay, because few traders watch them and many of their trades are retail orders placed after the fact. Investors who must hold them carry information and exit risk that nobody hedges, so the stocks are priced at a discount, and that discount pays a premium over long horizons. The standard features measure only a stock's own 5-60 day patterns, not how it responds with a lag to the market.",
+   "direction": "Stocks whose returns load most on the previous day's market return (largest price delay) outperform.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    }
+   ]
+  },
+  {
+   "id": "H50",
+   "realizations": [
+    {
+     "name": "neg_broken_limit_freq_250",
+     "expression": "-ts_mean((high / delay(close, 1) > 1.095) * (1 - limit_up), 250)",
+     "residual_ic": {
+      "2019": 0.0062,
+      "2020": 0.0011,
+      "2021": -0.0045
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_broken_limit_decay_200",
+     "expression": "-decay_linear((high / delay(close, 1) > 1.095) * (close / high < 0.97), 200)",
+     "residual_ic": {
+      "2019": 0.0054,
+      "2020": 0.0087,
+      "2021": -0.0015
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_broken_share_250",
+     "expression": "-ts_sum((high / delay(close, 1) > 1.095) * (1 - limit_up), 250) / (ts_sum(high / delay(close, 1) > 1.095, 250) + 1)",
+     "review": "MISMATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 2 realizations consistent",
+   "mechanism": "A stock that trades up to its upper price limit during the day but fails to close there (a broken limit board) shows that large holders used the speculative buying at the limit to sell. Retail traders read the touch as a sign of strength and keep buying these names, but repeated failures to hold the limit reveal persistent informed supply, so the prices are too high and later drift down. This is a different event from closing at the limit (H43) and cannot be built from standard 5-60 day bar features.",
+   "direction": "Stocks that seldom touch the upper limit without closing there outperform; frequent broken-limit stocks underperform.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "high"
+    }
+   ]
+  },
+  {
+   "id": "H51",
+   "realizations": [
+    {
+     "name": "neg_range_to_vol_120",
+     "expression": "-ts_mean(log(high / low), 120) / (ts_std(returns, 120) + 0.001)",
+     "residual_ic": {
+      "2019": -0.0017,
+      "2020": -0.0031,
+      "2021": 0.0049
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_range_rank_gap_180",
+     "expression": "-ts_mean(rank(log(high / low)) - rank(abs(returns)), 180)",
+     "residual_ic": {
+      "2019": -0.0043,
+      "2020": -0.0034,
+      "2021": 0.0029
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_excess_range_250",
+     "expression": "-ts_mean(log(high / low) - abs(log(close / delay(close, 1))), 250)",
+     "review": "MISMATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 2 realizations consistent",
+   "mechanism": "Heavy intraday retail churning makes stocks swing widely within the day while ending the day near where they started, so the daily range is large compared with close-to-close volatility. Such stocks draw speculative day traders whose attention-driven buying keeps them overpriced and carries large trading costs. As the attention fades, prices settle lower. The ratio of range to close-to-close volatility is not in the standard set, which holds the two only separately.",
+   "direction": "Stocks with a low ratio of intraday range to close-to-close volatility outperform.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    }
+   ]
+  },
+  {
+   "id": "H52",
+   "realizations": [
+    {
+     "name": "neg_limit_down_freq_250",
+     "expression": "-ts_mean(limit_down, 250)",
+     "residual_ic": {
+      "2019": 0.0019,
+      "2020": 0.0079,
+      "2021": -0.0039
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_limit_down_decay_200",
+     "expression": "-decay_linear(limit_down, 200)",
+     "residual_ic": {
+      "2019": -0.0031,
+      "2020": 0.0075,
+      "2021": -0.0059
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_limit_down_touch_250",
+     "expression": "-ts_mean(low / delay(close, 1) < 0.905, 250)",
+     "residual_ic": {
+      "2019": 0.0034,
+      "2020": 0.0106,
+      "2021": 0.0014
+     },
+     "sign": 1.0,
+     "consistent": true,
+     "conditional": {
+      "liquidity": {
+       "low": {
+        "2019": 0.0219,
+        "2020": 0.0406,
+        "2021": 0.0155
+       },
+       "high": {
+        "2019": 0.0321,
+        "2020": 0.0325,
+        "2021": 0.0158
+       }
+      }
+     },
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 1 of 3 realizations consistent",
+   "mechanism": "Stocks that repeatedly close at the lower price limit are distressed names, often with regulatory warnings, delisting risk or pledged-share margin calls. The limit locks sellers in, so supply that cannot clear builds up and keeps arriving over the following weeks. Retail holders anchor on the old prices and refuse to sell, which slows the price adjustment. The distress and the forced selling make these stocks underperform for a long time.",
+   "direction": "Stocks with few lower-limit closes or touches over the past year outperform.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    }
+   ]
+  },
+  {
+   "id": "H53",
+   "realizations": [
+    {
+     "name": "neg_logdv_std_250",
+     "expression": "-ts_std(log(dollar_volume + 1), 250)",
+     "residual_ic": {
+      "2019": 0.0115,
+      "2020": 0.0013,
+      "2021": -0.0046
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_dv_cv_120",
+     "expression": "-ts_std(dollar_volume, 120) / (ts_mean(dollar_volume, 120) + 1)",
+     "residual_ic": {
+      "2019": 0.0044,
+      "2020": 0.0107,
+      "2021": -0.0049
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "neg_vol_jump_mean_180",
+     "expression": "-ts_mean(abs(delta(log(volume + 1), 1)), 180)",
+     "residual_ic": {
+      "2019": 0.0025,
+      "2020": 0.0058,
+      "2021": -0.0028
+     },
+     "sign": 1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 3 realizations consistent",
+   "mechanism": "Stocks whose trading activity comes in erratic bursts are driven by episodic retail attention such as hot topics, rumours and screen rankings. Each burst brings in optimistic buyers, while short-sale limits keep pessimists from pushing back, so these stocks stay overpriced relative to stocks with steady volume. The overpricing unwinds slowly. A long-window measure of volume instability adds information beyond the 5-60 day volume ratios.",
+   "direction": "Stocks with stable trading value (low volume volatility) outperform.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "low"
+    }
+   ]
+  },
+  {
+   "id": "H54",
+   "realizations": [
+    {
+     "name": "down_day_excess_250",
+     "expression": "ts_mean(where(mkt_ret < 0, returns - mkt_ret, 0), 250)",
+     "residual_ic": {
+      "2019": -0.0072,
+      "2020": 0.0066,
+      "2021": -0.0037
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "low_breadth_excess_180",
+     "expression": "ts_sum(where(mkt_breadth < 0.3, returns - mkt_ret, 0), 180) / (ts_sum(mkt_breadth < 0.3, 180) + 1)",
+     "residual_ic": {
+      "2019": -0.0041,
+      "2020": 0.0071,
+      "2021": -0.004
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    },
+    {
+     "name": "index_down_excess_decay_120",
+     "expression": "decay_linear(where(index_ret < -0.01, returns - index_ret, 0), 120)",
+     "residual_ic": {
+      "2019": -0.005,
+      "2020": -0.0007,
+      "2021": -0.0086
+     },
+     "sign": -1.0,
+     "consistent": false,
+     "conditional": {},
+     "review": "MATCH"
+    }
+   ],
+   "verdict": "rejected",
+   "reason": "only 0 of 3 realizations consistent",
+   "mechanism": "On days when the market falls, retail investors panic and sell broadly, while informed and institutional holders support the stocks whose value they trust. Stocks that persistently beat the market on down days therefore have patient, informed holders, and their relative strength under stress reveals value that retail sellers ignore, so it keeps paying off afterwards. Standard features ignore how a stock behaves conditional on market direction.",
+   "direction": "Stocks with the best average excess return on market-down days outperform.",
+   "conditions": [
+    {
+     "split": "liquidity",
+     "stronger_in": "high"
+    }
+   ]
+  }
+ ],
+ "accepted_cards": 0
+}
